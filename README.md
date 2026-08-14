@@ -9,7 +9,37 @@ An interactive, fluid 3D web experience celebrating the storied competitive hist
 - **Dynamic Cinematic Timeline**: Seamless GSAP camera flight across eras and exhibits.
 
 ## 🛠️ Tech Stack
-- **Framework**: React + Vite + TypeScript
+- **Frontend**: React + Vite + TypeScript
 - **3D Engine**: Three.js / React Three Fiber (`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`)
-- **Animation & Motion**: GSAP + Lucide Icons + Tailwind CSS
-- **Audio**: Web Audio API / Spatial Audio
+- **Backend API**: Express + Node.js (Port 4000)
+- **Database**: Embedded JSON Database (`server/db.json`)
+- **Dev Environments**: VS Code Dev Containers (`.devcontainer/devcontainer.json`) & Docker
+- **Styling & Motion**: Tailwind CSS + Lucide Icons + GSAP
+
+## 🚀 Quick Start & Scripts
+
+### 1. Interactive Development (API + UI)
+```bash
+npm run dev:all
+# or
+bash scripts/dev.sh
+```
+
+### 2. Background Start & Stop
+```bash
+# Start both services in background:
+npm run start:all   # (or bash scripts/start.sh)
+
+# Stop all background services:
+npm run stop:all    # (or bash scripts/stop.sh)
+```
+
+- **Frontend UI**: [http://localhost:3000](http://localhost:3000)
+- **Backend REST API**: [http://localhost:4000/api/exhibits](http://localhost:4000/api/exhibits)
+
+## 🐳 Dev Container Support
+This repository includes a full `.devcontainer` configuration. In VS Code, open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and select:
+`> Dev Containers: Reopen in Container`
+
+Ports `3000` (UI) and `4000` (API) are automatically forwarded.
+
