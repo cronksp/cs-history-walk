@@ -36,15 +36,15 @@ export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
   }, []);
 
   const extrudeSettings = useMemo(() => ({
-    depth: 0.04,
+    depth: 0.05,
     bevelEnabled: true,
-    bevelSegments: 3,
+    bevelSegments: 2,
     steps: 1,
     bevelSize: 0.02,
     bevelThickness: 0.02
   }), []);
 
-  const starColor = isSelected ? '#ffffff' : isNearby ? '#ffd32a' : '#d4af37';
+  const starColor = isSelected ? '#ffffff' : isNearby ? '#ffd32a' : '#e58e26';
   const rimGlowColor = exhibit.colorAccent || '#f1c40f';
 
   return (
@@ -57,54 +57,49 @@ export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
     >
       {/* Outer Square Terrazzo Plaque Frame */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
-        <planeGeometry args={[3.2, 3.2]} />
+        <planeGeometry args={[3.4, 3.4]} />
         <meshStandardMaterial 
-          color="#0f131a" 
-          roughness={0.4} 
-          metalness={0.2}
+          color="#161d2b" 
+          roughness={0.3} 
+          metalness={0.4}
         />
       </mesh>
 
       {/* Brass Outer Border Rim */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
-        <ringGeometry args={[1.35, 1.42, 64]} />
-        <meshStandardMaterial 
-          color={isNearby ? rimGlowColor : '#c59b27'} 
-          metalness={0.9} 
-          roughness={0.15}
-          emissive={isNearby ? rimGlowColor : '#000000'}
-          emissiveIntensity={isNearby ? 0.6 : 0}
+        <ringGeometry args={[1.35, 1.45, 48]} />
+        <meshBasicMaterial 
+          color={isNearby ? rimGlowColor : '#f1c40f'} 
         />
       </mesh>
 
       {/* Inlaid Extruded 3D Gold Star */}
       <mesh 
         rotation={[-Math.PI / 2, 0, 0]} 
-        position={[0, 0.015, 0]}
+        position={[0, 0.02, 0]}
       >
         <extrudeGeometry args={[starShape, extrudeSettings]} />
         <meshStandardMaterial 
           color={starColor} 
-          metalness={0.92} 
-          roughness={0.18}
-          emissive={isNearby ? '#f1c40f' : '#000000'}
-          emissiveIntensity={isNearby ? 0.35 : 0}
+          metalness={0.9} 
+          roughness={0.2}
+          emissive={starColor}
+          emissiveIntensity={isNearby ? 0.6 : 0.25}
         />
       </mesh>
 
       {/* Star Center Medal */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.065, 0]}>
-        <circleGeometry args={[0.22, 32]} />
-        <meshStandardMaterial color="#2d3436" metalness={0.8} roughness={0.3} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
+        <circleGeometry args={[0.24, 32]} />
+        <meshStandardMaterial color="#0b0e14" metalness={0.9} roughness={0.2} />
       </mesh>
 
       {/* Star Number Badge */}
       <Text
-        position={[0, 0.07, 0]}
+        position={[0, 0.09, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
-        fontSize={0.14}
+        fontSize={0.16}
         color="#f1c40f"
-        font="https://fonts.gstatic.com/s/orbitron/v31/yMJMMIlz5nvII3ac6jK7vA.woff"
         anchorX="center"
         anchorY="middle"
       >
@@ -113,24 +108,23 @@ export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
 
       {/* Player / Team Inscribed Brass Name Text */}
       <Text
-        position={[0, 0.065, 0.9]}
+        position={[0, 0.08, 1.0]}
         rotation={[-Math.PI / 2, 0, 0]}
-        fontSize={0.22}
+        fontSize={0.24}
         color={isNearby ? '#ffffff' : '#f1c40f'}
-        font="https://fonts.gstatic.com/s/orbitron/v31/yMJMMIlz5nvII3ac6jK7vA.woff"
         anchorX="center"
         anchorY="middle"
-        letterSpacing={0.08}
+        letterSpacing={0.06}
       >
         {exhibit.playerOrTeam.toUpperCase()}
       </Text>
 
       {/* Year & Tournament Inscription */}
       <Text
-        position={[0, 0.065, 1.2]}
+        position={[0, 0.08, 1.35]}
         rotation={[-Math.PI / 2, 0, 0]}
-        fontSize={0.12}
-        color="#a4b0be"
+        fontSize={0.14}
+        color="#cbd5e1"
         anchorX="center"
         anchorY="middle"
       >
@@ -138,14 +132,12 @@ export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
       </Text>
 
       {/* Proximity Light Halo */}
-      {isNearby && (
-        <pointLight 
-          position={[0, 0.5, 0]} 
-          color={rimGlowColor} 
-          intensity={2.0} 
-          distance={4} 
-        />
-      )}
+      <pointLight 
+        position={[0, 0.8, 0]} 
+        color={rimGlowColor} 
+        intensity={isNearby ? 4.5 : 1.5} 
+        distance={6} 
+      />
     </group>
   );
 };

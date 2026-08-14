@@ -29,7 +29,6 @@ export const MuseumScene: React.FC<MuseumSceneProps> = ({
   onFlyThroughComplete
 }) => {
   const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Request pointer lock when clicking on canvas if modal is not open
     if (!isModalOpen) {
       const canvasEl = e.currentTarget.querySelector('canvas');
       if (canvasEl && document.pointerLockElement !== canvasEl) {
@@ -41,25 +40,30 @@ export const MuseumScene: React.FC<MuseumSceneProps> = ({
   return (
     <div className="w-full h-full relative" onClick={handleCanvasClick}>
       <Canvas
-        camera={{ position: [0, 1.7, 4], fov: 75, near: 0.1, far: 300 }}
+        camera={{ position: [0, 1.8, 4], fov: 70, near: 0.1, far: 500 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         dpr={[1, 2]}
       >
-        {/* Background color and atmospheric fog */}
-        <color attach="background" args={['#06090f']} />
-        <fog attach="fog" args={['#06090f', 8, 70]} />
+        {/* Background color and atmospheric distant fog */}
+        <color attach="background" args={['#080c14']} />
+        <fog attach="fog" args={['#080c14', 40, 260]} />
 
         {/* Global Lights */}
-        <ambientLight intensity={0.45} />
-        <hemisphereLight args={['#2c3e50', '#0a0d14', 0.6]} />
+        <ambientLight intensity={1.2} />
+        <hemisphereLight args={['#384c68', '#0c121e', 1.0]} />
         <directionalLight 
-          position={[10, 20, 10]} 
-          intensity={0.8} 
-          color="#dfe6e9" 
+          position={[0, 20, 0]} 
+          intensity={1.5} 
+          color="#ffffff" 
         />
         <directionalLight 
-          position={[-10, 15, -50]} 
-          intensity={0.5} 
+          position={[0, 15, -80]} 
+          intensity={1.2} 
+          color="#f1c40f" 
+        />
+        <directionalLight 
+          position={[0, 15, -150]} 
+          intensity={1.2} 
           color="#00d2d3" 
         />
 

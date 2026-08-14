@@ -3,172 +3,186 @@ import { Text } from '@react-three/drei';
 import { ERAS } from '../../data/timeline';
 
 export const GalleryArchitecture: React.FC = () => {
-  const corridorLength = 200; // Z from +10 to -190
-  const corridorWidth = 14;
+  const corridorLength = 220; // Z from +10 to -210
+  const corridorWidth = 16;
 
-  // Generate architectural pillars along both sides every 12 units
-  const pillarZPositions: number[] = [];
-  for (let z = 5; z >= -185; z -= 12) {
-    pillarZPositions.push(z);
+  // Generate architectural pillars and overhead lights every 14 units
+  const stations: number[] = [];
+  for (let z = 6; z >= -195; z -= 14) {
+    stations.push(z);
   }
 
   return (
     <group>
-      {/* Main Walkway Floor */}
-      <mesh position={[0, -0.05, -90]} rotation={[-Math.PI / 2, 0, 0]}>
+      {/* Main Walkway Floor - Polished Cyber Marble */}
+      <mesh position={[0, 0, -95]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[corridorWidth, corridorLength]} />
         <meshStandardMaterial 
-          color="#080b11" 
-          roughness={0.15} 
-          metalness={0.6} 
+          color="#0d111a" 
+          roughness={0.2} 
+          metalness={0.5} 
         />
       </mesh>
 
       {/* Center Golden Walkway Inlay Strip */}
-      <mesh position={[0, 0.001, -90]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[4.2, corridorLength]} />
+      <mesh position={[0, 0.01, -95]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[4.4, corridorLength]} />
         <meshStandardMaterial 
-          color="#0d111a" 
-          roughness={0.25} 
+          color="#151b27" 
+          roughness={0.3} 
           metalness={0.4} 
         />
       </mesh>
 
-      {/* Left Golden Neon Runner */}
-      <mesh position={[-2.15, 0.006, -90]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.08, corridorLength]} />
-        <meshStandardMaterial 
-          color="#f1c40f" 
-          emissive="#f1c40f" 
-          emissiveIntensity={1.8} 
-        />
+      {/* Glowing Neon Runners (Center Brass) */}
+      <mesh position={[-2.2, 0.02, -95]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.12, corridorLength]} />
+        <meshBasicMaterial color="#f1c40f" />
+      </mesh>
+      <mesh position={[2.2, 0.02, -95]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.12, corridorLength]} />
+        <meshBasicMaterial color="#f1c40f" />
       </mesh>
 
-      {/* Right Golden Neon Runner */}
-      <mesh position={[2.15, 0.006, -90]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.08, corridorLength]} />
-        <meshStandardMaterial 
-          color="#f1c40f" 
-          emissive="#f1c40f" 
-          emissiveIntensity={1.8} 
-        />
+      {/* Outer Cyan Cyber Neon Trim */}
+      <mesh position={[-7.6, 0.02, -95]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.15, corridorLength]} />
+        <meshBasicMaterial color="#00d2d3" />
       </mesh>
-
-      {/* Outer Cyan Cyber Trim Left */}
-      <mesh position={[-6.8, 0.006, -90]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.08, corridorLength]} />
-        <meshStandardMaterial 
-          color="#00d2d3" 
-          emissive="#00d2d3" 
-          emissiveIntensity={1.4} 
-        />
-      </mesh>
-
-      {/* Outer Cyan Cyber Trim Right */}
-      <mesh position={[6.8, 0.006, -90]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.08, corridorLength]} />
-        <meshStandardMaterial 
-          color="#00d2d3" 
-          emissive="#00d2d3" 
-          emissiveIntensity={1.4} 
-        />
+      <mesh position={[7.6, 0.02, -95]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.15, corridorLength]} />
+        <meshBasicMaterial color="#00d2d3" />
       </mesh>
 
       {/* Gallery Side Walls */}
-      {/* Left Wall */}
-      <mesh position={[-7, 4, -90]}>
-        <boxGeometry args={[0.4, 8, corridorLength]} />
-        <meshStandardMaterial color="#0c1018" roughness={0.7} metalness={0.3} />
+      <mesh position={[-8, 4.5, -95]}>
+        <boxGeometry args={[0.6, 9, corridorLength]} />
+        <meshStandardMaterial color="#111622" roughness={0.6} metalness={0.3} />
       </mesh>
-      {/* Right Wall */}
-      <mesh position={[7, 4, -90]}>
-        <boxGeometry args={[0.4, 8, corridorLength]} />
-        <meshStandardMaterial color="#0c1018" roughness={0.7} metalness={0.3} />
+      <mesh position={[8, 4.5, -95]}>
+        <boxGeometry args={[0.6, 9, corridorLength]} />
+        <meshStandardMaterial color="#111622" roughness={0.6} metalness={0.3} />
+      </mesh>
+
+      {/* Wall Accent Horizontal Neon Strips */}
+      <mesh position={[-7.68, 2.5, -95]}>
+        <boxGeometry args={[0.04, 0.08, corridorLength]} />
+        <meshBasicMaterial color="#00d2d3" />
+      </mesh>
+      <mesh position={[7.68, 2.5, -95]}>
+        <boxGeometry args={[0.04, 0.08, corridorLength]} />
+        <meshBasicMaterial color="#00d2d3" />
+      </mesh>
+      <mesh position={[-7.68, 6.0, -95]}>
+        <boxGeometry args={[0.04, 0.08, corridorLength]} />
+        <meshBasicMaterial color="#f1c40f" />
+      </mesh>
+      <mesh position={[7.68, 6.0, -95]}>
+        <boxGeometry args={[0.04, 0.08, corridorLength]} />
+        <meshBasicMaterial color="#f1c40f" />
       </mesh>
 
       {/* Entrance Wall (+10) */}
-      <mesh position={[0, 4, 10]}>
-        <boxGeometry args={[corridorWidth, 8, 0.4]} />
-        <meshStandardMaterial color="#0c1018" roughness={0.7} metalness={0.3} />
+      <mesh position={[0, 4.5, 10]}>
+        <boxGeometry args={[corridorWidth, 9, 0.5]} />
+        <meshStandardMaterial color="#141a28" roughness={0.6} />
       </mesh>
-      {/* Back Wall (-190) */}
-      <mesh position={[0, 4, -190]}>
-        <boxGeometry args={[corridorWidth, 8, 0.4]} />
-        <meshStandardMaterial color="#0c1018" roughness={0.7} metalness={0.3} />
+      {/* End Wall (-200) */}
+      <mesh position={[0, 4.5, -200]}>
+        <boxGeometry args={[corridorWidth, 9, 0.5]} />
+        <meshStandardMaterial color="#141a28" roughness={0.6} />
       </mesh>
 
-      {/* Ceiling Trusses */}
-      <mesh position={[0, 8, -90]}>
+      {/* Ceiling Structure */}
+      <mesh position={[0, 9, -95]}>
         <boxGeometry args={[corridorWidth, 0.4, corridorLength]} />
-        <meshStandardMaterial color="#05070c" roughness={0.9} />
+        <meshStandardMaterial color="#0a0d14" roughness={0.8} />
       </mesh>
 
-      {/* Architectural Pillars along corridor */}
-      {pillarZPositions.map((z) => (
-        <group key={`pillars-${z}`}>
+      {/* Distributed Corridor Lighting & Crossbeams */}
+      {stations.map((z) => (
+        <group key={`station-${z}`}>
           {/* Left Pillar */}
-          <mesh position={[-6.2, 4, z]}>
-            <boxGeometry args={[0.8, 8, 0.8]} />
-            <meshStandardMaterial color="#141a26" roughness={0.4} metalness={0.6} />
+          <mesh position={[-7.2, 4.5, z]}>
+            <boxGeometry args={[0.9, 9, 0.9]} />
+            <meshStandardMaterial color="#1a2232" roughness={0.3} metalness={0.6} />
           </mesh>
-          <mesh position={[-6.2, 4, z]}>
-            <boxGeometry args={[0.85, 0.15, 0.85]} />
-            <meshStandardMaterial color="#00d2d3" emissive="#00d2d3" emissiveIntensity={0.8} />
+          <mesh position={[-6.7, 4.5, z]}>
+            <boxGeometry args={[0.08, 8.8, 0.7]} />
+            <meshBasicMaterial color="#00d2d3" />
           </mesh>
 
           {/* Right Pillar */}
-          <mesh position={[6.2, 4, z]}>
-            <boxGeometry args={[0.8, 8, 0.8]} />
-            <meshStandardMaterial color="#141a26" roughness={0.4} metalness={0.6} />
+          <mesh position={[7.2, 4.5, z]}>
+            <boxGeometry args={[0.9, 9, 0.9]} />
+            <meshStandardMaterial color="#1a2232" roughness={0.3} metalness={0.6} />
           </mesh>
-          <mesh position={[6.2, 4, z]}>
-            <boxGeometry args={[0.85, 0.15, 0.85]} />
-            <meshStandardMaterial color="#00d2d3" emissive="#00d2d3" emissiveIntensity={0.8} />
+          <mesh position={[6.7, 4.5, z]}>
+            <boxGeometry args={[0.08, 8.8, 0.7]} />
+            <meshBasicMaterial color="#00d2d3" />
           </mesh>
 
-          {/* Ceiling Cross Beams */}
-          <mesh position={[0, 7.6, z]}>
-            <boxGeometry args={[corridorWidth - 1, 0.3, 0.4]} />
-            <meshStandardMaterial color="#1a202c" metalness={0.8} />
+          {/* Overhead Ceiling Cross Beam */}
+          <mesh position={[0, 8.4, z]}>
+            <boxGeometry args={[corridorWidth - 1, 0.4, 0.5]} />
+            <meshStandardMaterial color="#1e2738" metalness={0.8} />
           </mesh>
+
+          {/* Overhead Fluorescent Light Bar */}
+          <mesh position={[0, 8.1, z]}>
+            <boxGeometry args={[8, 0.08, 0.15]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+
+          {/* Distributed Point Light along the gallery path */}
+          <pointLight 
+            position={[0, 6.5, z]} 
+            color="#ecf0f1" 
+            intensity={2.8} 
+            distance={22} 
+            decay={2}
+          />
         </group>
       ))}
 
-      {/* Era Portal Arches */}
+      {/* Era Portal Gateway Arches */}
       {ERAS.map((era) => (
         <group key={`arch-${era.id}`} position={[0, 0, era.wingZStart]}>
-          {/* Overhead Portal Arch Frame */}
-          <mesh position={[0, 6.2, 0]}>
-            <boxGeometry args={[corridorWidth - 0.5, 1.2, 0.6]} />
-            <meshStandardMaterial color="#161d2a" metalness={0.8} />
+          {/* Overhead Gateway Arch Frame */}
+          <mesh position={[0, 6.8, 0]}>
+            <boxGeometry args={[corridorWidth - 0.4, 1.4, 0.8]} />
+            <meshStandardMaterial color="#1e2638" metalness={0.8} roughness={0.2} />
           </mesh>
 
-          {/* Era Glow Strip */}
-          <mesh position={[0, 5.5, 0]}>
-            <boxGeometry args={[corridorWidth - 1, 0.15, 0.65]} />
-            <meshStandardMaterial 
-              color={era.themeColor} 
-              emissive={era.themeColor} 
-              emissiveIntensity={2.5} 
-            />
+          {/* Era High-Intensity Glow Bar */}
+          <mesh position={[0, 6.0, 0]}>
+            <boxGeometry args={[corridorWidth - 1, 0.22, 0.85]} />
+            <meshBasicMaterial color={era.themeColor} />
           </mesh>
 
-          {/* Overhead Era Title Billboard */}
+          {/* Gateway Spotlights */}
+          <pointLight 
+            position={[0, 5.5, 1]} 
+            color={era.themeColor} 
+            intensity={4.5} 
+            distance={16} 
+          />
+
+          {/* Era Title Text (No external font dependency to prevent suspension) */}
           <Text
-            position={[0, 6.35, 0.35]}
-            fontSize={0.4}
+            position={[0, 7.0, 0.45]}
+            fontSize={0.45}
             color="#ffffff"
-            font="https://fonts.gstatic.com/s/orbitron/v31/yMJMMIlz5nvII3ac6jK7vA.woff"
             anchorX="center"
             anchorY="middle"
-            letterSpacing={0.12}
+            letterSpacing={0.08}
           >
             {era.name.toUpperCase()}
           </Text>
 
           <Text
-            position={[0, 5.85, 0.35]}
-            fontSize={0.2}
+            position={[0, 6.4, 0.45]}
+            fontSize={0.22}
             color={era.themeColor}
             anchorX="center"
             anchorY="middle"

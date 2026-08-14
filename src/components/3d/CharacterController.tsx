@@ -25,7 +25,7 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
   const { camera, gl } = useThree();
   
   // Position & Velocity State
-  const playerPos = useRef(new THREE.Vector3(0, 1.7, 4));
+  const playerPos = useRef(new THREE.Vector3(0, 1.8, 4));
   const velocity = useRef(new THREE.Vector3(0, 0, 0));
   const euler = useRef(new THREE.Euler(0, 0, 0, 'YXZ'));
   
@@ -40,17 +40,14 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
   });
 
   const isPointerLocked = useRef(false);
+  const isDragging = useRef(false);
+  const previousMousePosition = useRef({ x: 0, y: 0 });
   const currentNearbyRef = useRef<ExhibitMoment | null>(null);
 
   // Setup Keyboard Listeners
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (isModalOpen) {
-        if (e.code === 'Escape' && currentNearbyRef.current) {
-          // Modal will handle escape
-        }
-        return;
-      }
+      if (isModalOpen) return;
 
       switch (e.code) {
         case 'KeyW':
@@ -121,7 +118,7 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
     };
   }, [isModalOpen, onOpenExhibit]);
 
-  // Setup Pointer Lock Mouse Look
+  // Setup Pointer Lock and Mouse Drag fallback
   useEffect(() => {
     const domElement = gl.domElement;
 
@@ -129,39 +126,62 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
       isPointerLocked.current = document.pointerLockElement === domElement;
     };
 
+    const handleMouseDown = (e: MouseEvent) => {
+      isDragging.current = true;
+      previousMousePosition.current = { x: e.clientX, y: e.clientY };
+    };
+
+    const handleMouseUp = () => {
+      isDragging.current = false;
+    };
+
     const handleMouseMove = (event: MouseEvent) => {
-      if (!isPointerLocked.current || isModalOpen) return;
+      if (isModalOpen) return;
 
-      const movementX = event.movementX || 0;
-      const movementY = event.movementY || 0;
+      let movementX = 0;
+      let movementY = 0;
 
-      euler.current.setFromQuaternion(camera.quaternion);
-      euler.current.y -= movementX * 0.0022;
-      euler.current.x -= movementY * 0.0022;
+      if (isPointerLocked.current) {
+        movementX = event.movementX || 0;
+        movementY = event.movementY || 0;
+      } else if (isDragging.current) {
+        movementX = event.clientX - previousMousePosition.current.x;
+        movementY = event.clientY - previousMousePosition.current.y;
+        previousMousePosition.current = { x: event.clientX, y: event.clientY };
+      } else {
+        return;
+      }
+
+      euler.current.y -= movementX * 0.0025;
+      euler.current.x -= movementY * 0.0025;
       euler.current.x = Math.max(-Math.PI / 2.3, Math.min(Math.PI / 2.3, euler.current.x));
 
       camera.quaternion.setFromEuler(euler.current);
     };
 
     document.addEventListener('pointerlockchange', handlePointerLockChange);
-    document.addEventListener('mousemove', handleMouseMove);
+    domElement.addEventListener('mousedown', handleMouseDown);
+    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('mousemove', handleMouseMove);
 
     return () => {
       document.removeEventListener('pointerlockchange', handlePointerLockChange);
-      document.removeEventListener('mousemove', handleMouseMove);
+      domElement.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('mousemove', handleMouseMove);
     };
   }, [gl, camera, isModalOpen]);
 
-  // Frame Loop (Physics, Proximity, Camera Positioning)
+  // Frame Loop (Movement, Proximity, Camera Updates)
   useFrame((state, delta) => {
-    // 1. Handle Smooth Cinematic Fast-Travel Fly-through if triggered from timeline
+    // 1. Handle Smooth Cinematic Fast-Travel Fly-through
     if (targetZPosition !== null) {
       const currentZ = playerPos.current.z;
       const diffZ = targetZPosition - currentZ;
 
       if (Math.abs(diffZ) > 0.3) {
-        playerPos.current.z += diffZ * delta * 4.0;
-        playerPos.current.x += (0 - playerPos.current.x) * delta * 4.0;
+        playerPos.current.z += diffZ * delta * 4.5;
+        playerPos.current.x += (0 - playerPos.current.x) * delta * 4.5;
       } else {
         playerPos.current.z = targetZPosition;
         playerPos.current.x = 0;
@@ -179,8 +199,8 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
 
     if (isModalOpen) return;
 
-    // 2. Normal WASD Movement & Physics
-    const moveSpeed = keys.current.sprint ? 11.0 : 6.0;
+    // 2. Normal Movement & Physics
+    const moveSpeed = keys.current.sprint ? 12.0 : 6.5;
     const moveVector = new THREE.Vector3(0, 0, 0);
 
     if (keys.current.forward) moveVector.z -= 1;
@@ -190,44 +210,39 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
 
     if (moveVector.lengthSq() > 0) {
       moveVector.normalize();
-      // Apply yaw rotation to movement
       moveVector.applyEuler(new THREE.Euler(0, euler.current.y, 0));
 
       velocity.current.x = moveVector.x * moveSpeed;
       velocity.current.z = moveVector.z * moveSpeed;
     } else {
-      // Damping
       velocity.current.x *= Math.max(0, 1 - delta * 12);
       velocity.current.z *= Math.max(0, 1 - delta * 12);
     }
 
-    // Apply movement
     playerPos.current.x += velocity.current.x * delta;
     playerPos.current.z += velocity.current.z * delta;
 
     // Gallery Collision Boundaries
-    playerPos.current.x = Math.max(-5.5, Math.min(5.5, playerPos.current.x));
-    playerPos.current.z = Math.max(-182, Math.min(8, playerPos.current.z));
+    playerPos.current.x = Math.max(-6.0, Math.min(6.0, playerPos.current.x));
+    playerPos.current.z = Math.max(-190, Math.min(8, playerPos.current.z));
 
-    // Head bobbing when walking
     const isWalking = moveVector.lengthSq() > 0;
     const bobOffset = isWalking ? Math.sin(state.clock.elapsedTime * 10) * 0.05 : 0;
-    const eyeHeight = cameraMode === 'fps' ? 1.7 + bobOffset : 2.4;
+    const eyeHeight = cameraMode === 'fps' ? 1.8 + bobOffset : 2.5;
 
-    // Camera Placement based on FPS vs TPS mode
+    // Camera Placement
     if (cameraMode === 'fps') {
       camera.position.set(playerPos.current.x, eyeHeight, playerPos.current.z);
     } else {
-      // Third-person drone camera following behind
       const forward = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(0, euler.current.y, 0));
-      const tpsCamPos = playerPos.current.clone().sub(forward.clone().multiplyScalar(2.6));
+      const tpsCamPos = playerPos.current.clone().sub(forward.clone().multiplyScalar(3.0));
       tpsCamPos.y = eyeHeight;
-      camera.position.lerp(tpsCamPos, 0.2);
+      camera.position.lerp(tpsCamPos, 0.25);
     }
 
     // 3. Proximity Detection to Exhibits
     let closestExhibit: ExhibitMoment | null = null;
-    let minDistance = 3.5; // Interaction radius in units
+    let minDistance = 4.0;
 
     for (const ex of EXHIBITS) {
       const dist = playerPos.current.distanceTo(new THREE.Vector3(...ex.position3D));
