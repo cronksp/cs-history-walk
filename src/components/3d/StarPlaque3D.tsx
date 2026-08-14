@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { Text } from '@react-three/drei';
-import { ExhibitMoment } from '../../types';
+import { MajorTournamentExhibit } from '../../types';
 
 interface StarPlaque3DProps {
-  exhibit: ExhibitMoment;
+  exhibit: MajorTournamentExhibit;
   isSelected: boolean;
   isNearby: boolean;
-  onSelect: (exhibit: ExhibitMoment) => void;
+  onSelect: (exhibit: MajorTournamentExhibit) => void;
 }
 
 export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
@@ -16,7 +16,7 @@ export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
   isNearby,
   onSelect
 }) => {
-  // Create 5-pointed star 2D shape for extrusion
+  // 5-pointed star geometry
   const starShape = useMemo(() => {
     const shape = new THREE.Shape();
     const points = 5;
@@ -36,16 +36,12 @@ export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
   }, []);
 
   const extrudeSettings = useMemo(() => ({
-    depth: 0.05,
-    bevelEnabled: true,
-    bevelSegments: 2,
-    steps: 1,
-    bevelSize: 0.02,
-    bevelThickness: 0.02
+    depth: 0.04,
+    bevelEnabled: false
   }), []);
 
-  const starColor = isSelected ? '#ffffff' : isNearby ? '#ffd32a' : '#e58e26';
-  const rimGlowColor = exhibit.colorAccent || '#f1c40f';
+  const brassColor = isNearby || isSelected ? '#f5cd79' : '#d4af37';
+  const plaqueBaseColor = isNearby ? '#1c2436' : '#141a26';
 
   return (
     <group 
@@ -55,89 +51,83 @@ export const StarPlaque3D: React.FC<StarPlaque3DProps> = ({
         onSelect(exhibit);
       }}
     >
-      {/* Outer Square Terrazzo Plaque Frame */}
+      {/* Outer Terrazzo Plaque Base */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
         <planeGeometry args={[3.4, 3.4]} />
         <meshStandardMaterial 
-          color="#161d2b" 
+          color={plaqueBaseColor} 
           roughness={0.3} 
           metalness={0.4}
         />
       </mesh>
 
-      {/* Brass Outer Border Rim */}
+      {/* Brushed Brass Outer Rim */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
-        <ringGeometry args={[1.35, 1.45, 48]} />
-        <meshBasicMaterial 
-          color={isNearby ? rimGlowColor : '#f1c40f'} 
+        <ringGeometry args={[1.36, 1.44, 48]} />
+        <meshStandardMaterial 
+          color={brassColor} 
+          metalness={0.9} 
+          roughness={0.2}
+          emissive={isNearby ? '#84651e' : '#000000'}
         />
       </mesh>
 
-      {/* Inlaid Extruded 3D Gold Star */}
+      {/* Inlaid Extruded 3D Brass Star */}
       <mesh 
         rotation={[-Math.PI / 2, 0, 0]} 
-        position={[0, 0.02, 0]}
+        position={[0, 0.015, 0]}
       >
         <extrudeGeometry args={[starShape, extrudeSettings]} />
         <meshStandardMaterial 
-          color={starColor} 
-          metalness={0.9} 
-          roughness={0.2}
-          emissive={starColor}
-          emissiveIntensity={isNearby ? 0.6 : 0.25}
+          color={brassColor} 
+          metalness={0.92} 
+          roughness={0.18}
+          emissive={isNearby ? '#594413' : '#000000'}
         />
       </mesh>
 
-      {/* Star Center Medal */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
+      {/* Center Major Shield */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.065, 0]}>
         <circleGeometry args={[0.24, 32]} />
-        <meshStandardMaterial color="#0b0e14" metalness={0.9} roughness={0.2} />
+        <meshStandardMaterial color="#0c1018" metalness={0.8} roughness={0.2} />
       </mesh>
 
-      {/* Star Number Badge */}
+      {/* Major Number Inscription */}
       <Text
-        position={[0, 0.09, 0]}
+        position={[0, 0.075, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
         fontSize={0.16}
         color="#f1c40f"
         anchorX="center"
         anchorY="middle"
       >
-        {`#${exhibit.starIndex}`}
+        {`M#${exhibit.majorNumber}`}
       </Text>
 
-      {/* Player / Team Inscribed Brass Name Text */}
+      {/* Champion Team Inscribed Text */}
       <Text
-        position={[0, 0.08, 1.0]}
+        position={[0, 0.07, 0.95]}
         rotation={[-Math.PI / 2, 0, 0]}
         fontSize={0.24}
-        color={isNearby ? '#ffffff' : '#f1c40f'}
+        color={isNearby ? '#ffffff' : '#f5cd79'}
         anchorX="center"
         anchorY="middle"
         letterSpacing={0.06}
       >
-        {exhibit.playerOrTeam.toUpperCase()}
+        {exhibit.championTeam.toUpperCase()}
       </Text>
 
-      {/* Year & Tournament Inscription */}
+      {/* Tournament Name & Location */}
       <Text
-        position={[0, 0.08, 1.35]}
+        position={[0, 0.07, 1.3]}
         rotation={[-Math.PI / 2, 0, 0]}
-        fontSize={0.14}
-        color="#cbd5e1"
+        fontSize={0.13}
+        color="#94a3b8"
         anchorX="center"
         anchorY="middle"
       >
-        {`${exhibit.year} • ${exhibit.tournament}`}
+        {`${exhibit.year} • ${exhibit.name}`}
       </Text>
-
-      {/* Proximity Light Halo */}
-      <pointLight 
-        position={[0, 0.8, 0]} 
-        color={rimGlowColor} 
-        intensity={isNearby ? 4.5 : 1.5} 
-        distance={6} 
-      />
     </group>
   );
 };

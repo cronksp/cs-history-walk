@@ -1,20 +1,20 @@
 import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { EXHIBITS } from '../../data/exhibits';
-import { ExhibitMoment } from '../../types';
+import { MAJOR_EXHIBITS } from '../../data/majors';
+import { MajorTournamentExhibit } from '../../types';
 import { GalleryArchitecture } from './GalleryArchitecture';
 import { StarPlaque3D } from './StarPlaque3D';
 import { ExhibitStation3D } from './ExhibitStation3D';
 import { CharacterController } from './CharacterController';
 
 interface MuseumSceneProps {
-  selectedExhibit: ExhibitMoment | null;
-  nearbyExhibit: ExhibitMoment | null;
+  selectedExhibit: MajorTournamentExhibit | null;
+  nearbyExhibit: MajorTournamentExhibit | null;
   isModalOpen: boolean;
   cameraMode: 'fps' | 'tps';
   targetZPosition: number | null;
-  onSelectExhibit: (exhibit: ExhibitMoment) => void;
-  onNearbyExhibitChange: (exhibit: ExhibitMoment | null) => void;
+  onSelectExhibit: (exhibit: MajorTournamentExhibit) => void;
+  onNearbyExhibitChange: (exhibit: MajorTournamentExhibit | null) => void;
   onFlyThroughComplete: () => void;
 }
 
@@ -40,45 +40,44 @@ export const MuseumScene: React.FC<MuseumSceneProps> = ({
   return (
     <div className="w-full h-full relative" onClick={handleCanvasClick}>
       <Canvas
-        camera={{ position: [0, 1.8, 4], fov: 70, near: 0.1, far: 500 }}
+        camera={{ position: [0, 1.8, 4], fov: 68, near: 0.1, far: 400 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
       >
-        {/* Background color and atmospheric distant fog */}
-        <color attach="background" args={['#080c14']} />
-        <fog attach="fog" args={['#080c14', 40, 260]} />
+        {/* Gallery Background and subtle distant fog */}
+        <color attach="background" args={['#0e131d']} />
+        <fog attach="fog" args={['#0e131d', 60, 300]} />
 
-        {/* Global Lights */}
-        <ambientLight intensity={1.2} />
-        <hemisphereLight args={['#384c68', '#0c121e', 1.0]} />
+        {/* High-Performance Master Museum Lights (Zero heavy point lights) */}
+        <ambientLight intensity={1.6} />
         <directionalLight 
-          position={[0, 20, 0]} 
-          intensity={1.5} 
+          position={[5, 25, 10]} 
+          intensity={1.8} 
           color="#ffffff" 
         />
         <directionalLight 
-          position={[0, 15, -80]} 
-          intensity={1.2} 
-          color="#f1c40f" 
+          position={[-5, 20, -100]} 
+          intensity={1.4} 
+          color="#fdfcf0" 
         />
         <directionalLight 
-          position={[0, 15, -150]} 
+          position={[0, 15, -180]} 
           intensity={1.2} 
-          color="#00d2d3" 
+          color="#e2e8f0" 
         />
 
         <Suspense fallback={null}>
-          {/* Main Museum Architecture & Corridor */}
+          {/* Main Museum Architecture */}
           <GalleryArchitecture />
 
-          {/* Render All 10 Walk of Fame Stars and Exhibit Pedestals */}
-          {EXHIBITS.map((exhibit) => {
+          {/* Render All Major Walk of Fame Stars and Exhibit Plinths */}
+          {MAJOR_EXHIBITS.map((exhibit) => {
             const isSelected = selectedExhibit?.id === exhibit.id;
             const isNearby = nearbyExhibit?.id === exhibit.id;
 
             return (
               <group key={exhibit.id}>
-                {/* 3D Floor Star Plaque */}
+                {/* 3D Floor Brass Star Plaque */}
                 <StarPlaque3D
                   exhibit={exhibit}
                   isSelected={isSelected}
@@ -86,7 +85,7 @@ export const MuseumScene: React.FC<MuseumSceneProps> = ({
                   onSelect={onSelectExhibit}
                 />
 
-                {/* 3D Exhibit Station Pedestal */}
+                {/* 3D Museum Pedestal & Info */}
                 <ExhibitStation3D
                   exhibit={exhibit}
                   isSelected={isSelected}
@@ -97,7 +96,7 @@ export const MuseumScene: React.FC<MuseumSceneProps> = ({
             );
           })}
 
-          {/* First/Third Person Character Controller & Fly-through */}
+          {/* Character Controller */}
           <CharacterController
             isModalOpen={isModalOpen}
             cameraMode={cameraMode}

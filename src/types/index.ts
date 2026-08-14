@@ -1,61 +1,71 @@
-export type EraId = 'origin-16' | 'golden-csgo' | 'miracles-dynasty' | 'cs2-modern';
+export type EraId = 'early-majors' | 'golden-csgo' | 'astralis-dynasty' | 'modern-majors';
 
-export interface PlayerRosterMember {
+export interface PlayerMajorStats {
   nickname: string;
   realName: string;
-  role: string;
   country: string;
-  countryCode: string; // ISO 2-letter
-  hltvRating?: number;
-  highlightStats?: string;
-  photoUrl?: string;
+  countryCode: string;
+  role: 'In-Game Leader' | 'AWPer' | 'Rifler / Entry' | 'Rifler / Support' | 'Rifler / Anchor' | 'Coach';
+  rating: number;      // HLTV Tournament Rating 1.0 or 2.0
+  kdDiff: string;      // e.g. "+42" or "-8"
+  adr: number;         // Average Damage per Round
+  kast: number;        // KAST percentage (e.g. 74.2%)
+  headshotPct: number; // Headshot percentage (e.g. 52.4%)
+  isMvp?: boolean;
 }
 
-export interface ExhibitMoment {
+export interface MapScore {
+  mapName: string;
+  winnerScore: number;
+  runnerUpScore: number;
+  pickType?: 'Winner Pick' | 'Runner-up Pick' | 'Decider';
+}
+
+export interface MajorTournamentExhibit {
   id: string;
-  title: string;
-  subtitle: string;
-  playerOrTeam: string;
-  era: EraId;
+  majorNumber: number;
+  name: string;
   year: number;
   date: string;
-  tournament: string;
-  map: string;
-  quote: string;
-  commentators: string;
-  story: string;
-  gameImpact: string;
-  videoEmbedId?: string; // YouTube embed ID or video url
-  graffitiTitle?: string;
-  graffitiDescription?: string;
+  location: string;
+  venue: string;
+  organizer: string;
+  prizePool: string;
+  era: EraId;
   starIndex: number;
-  position3D: [number, number, number]; // [x, y, z] in Three.js coordinates
-  colorAccent: string;
-  rosterWinner: {
-    teamName: string;
-    score: string;
-    players: PlayerRosterMember[];
+  position3D: [number, number, number]; // [x, y, z]
+
+  // Factual Match Details
+  championTeam: string;
+  runnerUpTeam: string;
+  seriesScore: string; // e.g. "2 - 1" or "2 - 0"
+  maps: MapScore[];
+
+  // Official MVP
+  officialMvp: {
+    nickname: string;
+    realName: string;
+    country: string;
+    tournamentRating: number;
+    mvpKills: number;
+    mvpDeaths: number;
   };
-  rosterRunnerUp?: {
-    teamName: string;
-    score: string;
-    players: PlayerRosterMember[];
-  };
-  stats: {
-    label: string;
-    value: string;
-  }[];
-  weaponModelType?: 'awp' | 'deagle' | 'trophy' | 'knife' | 'ak47';
+
+  // 5-man Champion Roster Factual Stats
+  roster: PlayerMajorStats[];
+
+  // Factual Tournament Highlights & Key Summary
+  historicalFact: string;
+  youtubeEmbedId: string;
+  youtubeUrl: string;
+  trophyModelType?: 'trophy' | 'awp' | 'deagle' | 'knife' | 'ak47';
 }
 
-export interface EraDefinition {
+export interface MajorEra {
   id: EraId;
   name: string;
   years: string;
-  tagline: string;
   description: string;
-  themeColor: string;
   wingZStart: number;
   wingZEnd: number;
-  featuredLegends: string[];
 }

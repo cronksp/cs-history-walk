@@ -1,15 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { EXHIBITS } from '../../data/exhibits';
-import { ExhibitMoment } from '../../types';
+import { MAJOR_EXHIBITS } from '../../data/majors';
+import { MajorTournamentExhibit } from '../../types';
 import { soundEffects } from '../hud/SoundEffects';
 
 interface CharacterControllerProps {
   isModalOpen: boolean;
   cameraMode: 'fps' | 'tps';
-  onNearbyExhibitChange: (exhibit: ExhibitMoment | null) => void;
-  onOpenExhibit: (exhibit: ExhibitMoment) => void;
+  onNearbyExhibitChange: (exhibit: MajorTournamentExhibit | null) => void;
+  onOpenExhibit: (exhibit: MajorTournamentExhibit) => void;
   targetZPosition: number | null;
   onFlyThroughComplete: () => void;
 }
@@ -42,7 +42,16 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
   const isPointerLocked = useRef(false);
   const isDragging = useRef(false);
   const previousMousePosition = useRef({ x: 0, y: 0 });
-  const currentNearbyRef = useRef<ExhibitMoment | null>(null);
+  const currentNearbyRef = useRef<MajorTournamentExhibit | null>(null);
+
+  // Release Pointer Lock immediately when modal opens so mouse is always free
+  useEffect(() => {
+    if (isModalOpen && document.pointerLockElement) {
+      document.exitPointerLock();
+      isPointerLocked.current = false;
+      isDragging.current = false;
+    }
+  }, [isModalOpen]);
 
   // Setup Keyboard Listeners
   useEffect(() => {
@@ -76,6 +85,9 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
         case 'KeyE':
           if (currentNearbyRef.current) {
             soundEffects.playInspectSwoosh();
+            if (document.pointerLockElement) {
+              document.exitPointerLock();
+            }
             onOpenExhibit(currentNearbyRef.current);
           }
           break;
@@ -127,6 +139,7 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
     };
 
     const handleMouseDown = (e: MouseEvent) => {
+      if (isModalOpen) return;
       isDragging.current = true;
       previousMousePosition.current = { x: e.clientX, y: e.clientY };
     };
@@ -188,7 +201,6 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
         onFlyThroughComplete();
       }
 
-      // Smoothly orient camera facing down the corridor
       camera.position.copy(playerPos.current);
       if (cameraMode === 'tps') {
         camera.position.y += 0.8;
@@ -200,7 +212,7 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
     if (isModalOpen) return;
 
     // 2. Normal Movement & Physics
-    const moveSpeed = keys.current.sprint ? 12.0 : 6.5;
+    const moveSpeed = keys.current.sprint ? 14.0 : 7.5;
     const moveVector = new THREE.Vector3(0, 0, 0);
 
     if (keys.current.forward) moveVector.z -= 1;
@@ -223,11 +235,11 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
     playerPos.current.z += velocity.current.z * delta;
 
     // Gallery Collision Boundaries
-    playerPos.current.x = Math.max(-6.0, Math.min(6.0, playerPos.current.x));
-    playerPos.current.z = Math.max(-190, Math.min(8, playerPos.current.z));
+    playerPos.current.x = Math.max(-5.5, Math.min(5.5, playerPos.current.x));
+    playerPos.current.z = Math.max(-200, Math.min(8, playerPos.current.z));
 
     const isWalking = moveVector.lengthSq() > 0;
-    const bobOffset = isWalking ? Math.sin(state.clock.elapsedTime * 10) * 0.05 : 0;
+    const bobOffset = isWalking ? Math.sin(state.clock.elapsedTime * 10) * 0.04 : 0;
     const eyeHeight = cameraMode === 'fps' ? 1.8 + bobOffset : 2.5;
 
     // Camera Placement
@@ -241,10 +253,10 @@ export const CharacterController: React.FC<CharacterControllerProps> = ({
     }
 
     // 3. Proximity Detection to Exhibits
-    let closestExhibit: ExhibitMoment | null = null;
+    let closestExhibit: MajorTournamentExhibit | null = null;
     let minDistance = 4.0;
 
-    for (const ex of EXHIBITS) {
+    for (const ex of MAJOR_EXHIBITS) {
       const dist = playerPos.current.distanceTo(new THREE.Vector3(...ex.position3D));
       if (dist < minDistance) {
         minDistance = dist;

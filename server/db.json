@@ -1,430 +1,360 @@
 {
   "eras": [
     {
-      "id": "origin-16",
-      "name": "The Origin & LAN Pioneers",
-      "years": "1999 – 2011",
-      "tagline": "From Half-Life Mod to Cyberathlete Professional League",
-      "description": "The foundation of esports. Lan centers, CRT monitors, the dominance of SK Gaming, Fnatic, and the Golden Five.",
-      "themeColor": "#4cd137",
+      "id": "early-majors",
+      "name": "The First CS:GO Majors",
+      "years": "2013 – 2015",
+      "description": "The inception of Valve-sponsored Major Championships, beginning at DreamHack Winter 2013 with $250,000 prize pools.",
       "wingZStart": 0,
-      "wingZEnd": -40,
-      "featuredLegends": ["HeatoN", "SpawN", "f0rest (1.6)", "NEO", "Potti"]
+      "wingZEnd": -50
     },
     {
       "id": "golden-csgo",
-      "name": "The Dawn of CS:GO & 87-0",
-      "years": "2012 – 2015",
-      "tagline": "The First Majors, NiP Immortality, & Boostgate",
-      "description": "Counter-Strike: Global Offensive launches. Ninjas in Pyjamas sets the historic 87-0 LAN streak, followed by Fnatic’s ruthless dominance and Valve’s first Major tournaments.",
-      "themeColor": "#e58e26",
-      "wingZStart": -40,
-      "wingZEnd": -85,
-      "featuredLegends": ["GeT_RiGhT", "f0rest", "olofmeister", "flusha", "Happy", "JW"]
+      "name": "The Million Dollar Era & Brazilian Reign",
+      "years": "2016 – 2017",
+      "description": "Valve expands prize pools to $1,000,000 at MLG Columbus 2016. Luminosity/SK Gaming win back-to-back Majors.",
+      "wingZStart": -50,
+      "wingZEnd": -100
     },
     {
-      "id": "miracles-dynasty",
-      "name": "Era of Miracles & The Astralis Era",
-      "years": "2016 – 2019",
-      "tagline": "Graffitis, Jumping AWPs, Boston 2018 & 4x Major Greatness",
-      "description": "The pinnacle of competitive drama. Brazilian dominance with Coldzera & Fallen, s1mple’s iconic falling AWP, Cloud9’s North American miracle in Boston, and Astralis’ tactical revolution.",
-      "themeColor": "#00d2d3",
-      "wingZStart": -85,
-      "wingZEnd": -135,
-      "featuredLegends": ["coldzera", "s1mple", "Stewie2k", "dev1ce", "gla1ve", "FalleN", "dupreeh"]
+      "id": "astralis-dynasty",
+      "name": "The Boston Miracle & Astralis 4-Major Era",
+      "years": "2018 – 2019",
+      "description": "Cloud9 wins North America’s first Major in Boston, followed by Astralis capturing three consecutive Majors.",
+      "wingZStart": -100,
+      "wingZEnd": -150
     },
     {
-      "id": "cs2-modern",
-      "name": "The Modern Era & CS2",
-      "years": "2020 – Present",
-      "tagline": "Stockholm, The French Fairy Tale, and Sub-Tick Evolution",
-      "description": "NAVI’s undefeated Stockholm Major run, ZywOo and Vitality claiming the final CS:GO Major in Paris, and the dawn of Counter-Strike 2.",
-      "themeColor": "#f1c40f",
-      "wingZStart": -135,
-      "wingZEnd": -180,
-      "featuredLegends": ["ZywOo", "s1mple", "b1t", "apEX", "m0NESY", "donk"]
+      "id": "modern-majors",
+      "name": "Post-Pandemic & The Final CS:GO Major",
+      "years": "2021 – 2024",
+      "description": "NAVI’s undefeated Stockholm 2021 run, FaZe Clan’s Antwerp title, Vitality’s final CS:GO Major in Paris, and NAVI’s inaugural CS2 Major in Copenhagen.",
+      "wingZStart": -150,
+      "wingZEnd": -200
     }
   ],
-  "exhibits": [
+  "majors": [
     {
-      "id": "spawn-heaton-16",
-      "title": "The Golden Age of 1.6 & SK Gaming",
-      "subtitle": "HeatoN, Potti, and SpawN’s Legendary Ninja Defuse Attempt",
-      "playerOrTeam": "SK Gaming / SpawN & HeatoN",
-      "era": "origin-16",
-      "year": 2003,
-      "date": "July 2003",
-      "tournament": "CPL Summer 2003 / CPL Winter",
-      "map": "de_inferno & de_cbble",
-      "quote": "\"He is ninja defusing in the smoke... SpawN is attempting the impossible!\"",
-      "commentators": "Biss / Quad (TSR Sports)",
-      "story": "In the early 2000s, SK Gaming Sweden established the greatest dynasty in early competitive gaming history. Led by Emil \"HeatoN\" Christensen and Tommy \"Potti\" Ingemarsson, and later featuring Abdisamad \"SpawN\" Mohamed, they pioneered crosshair placement, spray control, and smoke defuses that defined tactical FPS forever.",
-      "gameImpact": "Established Counter-Strike as the premier global esport and proved tactical teamwork could surpass individual aim.",
-      "videoEmbedId": "Z9qR99G44lU",
-      "graffitiTitle": "The 1.6 Golden Crosshair",
-      "graffitiDescription": "Commemorating the players who invented modern competitive shooting fundamentals.",
+      "id": "dh-winter-2013",
+      "majorNumber": 1,
+      "name": "DreamHack Winter 2013",
+      "year": 2013,
+      "date": "Nov 28 – Nov 30, 2013",
+      "location": "Jönköping, Sweden",
+      "venue": "Elmia Convention Center",
+      "organizer": "DreamHack / Valve",
+      "prizePool": "$250,000 USD",
+      "era": "early-majors",
       "starIndex": 1,
-      "position3D": [0, 0, -18],
-      "colorAccent": "#4cd137",
-      "rosterWinner": {
-        "teamName": "SK Gaming Sweden",
-        "score": "13 - 3",
-        "players": [
-          { "nickname": "HeatoN", "realName": "Emil Christensen", "role": "In-Game Leader / Entry", "country": "Sweden", "countryCode": "SE", "highlightStats": "Pioneer of spray control" },
-          { "nickname": "Potti", "realName": "Tommy Ingemarsson", "role": "Clutch Master", "country": "Sweden", "countryCode": "SE", "highlightStats": "Tactical genius & SK Co-founder" },
-          { "nickname": "SpawN", "realName": "Abdisamad Mohamed", "role": "Star Fragger", "country": "Sweden", "countryCode": "SE", "highlightStats": "Iconic ninja defuses & deagle flicks" },
-          { "nickname": "elemeNt", "realName": "Ola Moum", "role": "Lurker", "country": "Norway", "countryCode": "NO", "highlightStats": "Revolutionary rotator" },
-          { "nickname": "fisker", "realName": "Christer Eriksson", "role": "Support", "country": "Sweden", "countryCode": "SE", "highlightStats": "Rock-solid anchor" }
-        ]
-      },
-      "stats": [
-        { "label": "LAN Tournaments Won", "value": "47 Titles" },
-        { "label": "Map Dominance", "value": "88% Win Rate" },
-        { "label": "Prize Era", "value": "$100,000+ CPL Purses" }
+      "position3D": [0, 0, -15],
+      "championTeam": "Fnatic",
+      "runnerUpTeam": "Ninjas in Pyjamas",
+      "seriesScore": "2 - 1",
+      "maps": [
+        { "mapName": "Dust II", "winnerScore": 16, "runnerUpScore": 14, "pickType": "Winner Pick" },
+        { "mapName": "Inferno", "winnerScore": 6, "runnerUpScore": 16, "pickType": "Runner-up Pick" },
+        { "mapName": "Train", "winnerScore": 16, "runnerUpScore": 2, "pickType": "Decider" }
       ],
-      "weaponModelType": "ak47"
+      "officialMvp": {
+        "nickname": "JW",
+        "realName": "Jesper Wecksell",
+        "country": "Sweden",
+        "tournamentRating": 1.28,
+        "mvpKills": 138,
+        "mvpDeaths": 104
+      },
+      "roster": [
+        { "nickname": "JW", "realName": "Jesper Wecksell", "country": "Sweden", "countryCode": "SE", "role": "AWPer", "rating": 1.28, "kdDiff": "+34", "adr": 88.4, "kast": 74.5, "headshotPct": 32.1, "isMvp": true },
+        { "nickname": "flusha", "realName": "Robin Rönnquist", "country": "Sweden", "countryCode": "SE", "role": "Rifler / Support", "rating": 1.25, "kdDiff": "+31", "adr": 84.2, "kast": 76.0, "headshotPct": 44.3 },
+        { "nickname": "schneider", "realName": "Andreas Lindberg", "country": "Sweden", "countryCode": "SE", "role": "Rifler / Entry", "rating": 1.18, "kdDiff": "+19", "adr": 79.6, "kast": 72.8, "headshotPct": 48.2 },
+        { "nickname": "pronax", "realName": "Markus Wallsten", "country": "Sweden", "countryCode": "SE", "role": "In-Game Leader", "rating": 1.05, "kdDiff": "+2", "adr": 68.1, "kast": 69.4, "headshotPct": 41.5 },
+        { "nickname": "Devilwalk", "realName": "Jonatan Lundberg", "country": "Sweden", "countryCode": "SE", "role": "Rifler / Anchor", "rating": 0.94, "kdDiff": "-12", "adr": 62.4, "kast": 66.8, "headshotPct": 40.0 }
+      ],
+      "historicalFact": "The inaugural Valve Counter-Strike Major. Fnatic entered as massive underdogs against the dominant NiP and captured the first-ever Major championship trophy.",
+      "youtubeEmbedId": "m40s7l9PZdg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=m40s7l9PZdg",
+      "trophyModelType": "trophy"
     },
     {
-      "id": "nip-87-0",
-      "title": "Ninjas in Pyjamas 87-0 LAN Streak",
-      "subtitle": "The Greatest Unbeaten Run in Esports History",
-      "playerOrTeam": "Ninjas in Pyjamas (NiP)",
-      "era": "golden-csgo",
-      "year": 2012,
-      "date": "August 2012 – April 2013",
-      "tournament": "DreamHack Valencia to SLTV StarSeries V",
-      "map": "de_nuke, de_inferno, de_train",
-      "quote": "\"Eighty-seven consecutive maps on LAN without dropping a single game.\"",
-      "commentators": "Anders Blume & Semmler",
-      "story": "When Counter-Strike: Global Offensive was released in 2012, Ninjas in Pyjamas adapted faster and harder than anyone on earth. GeT_RiGhT and f0rest formed an unstoppable duo, going 87 consecutive LAN maps undefeated over an 8-month stretch before finally falling to Virtus.pro.",
-      "gameImpact": "Set an unbreakable record in esports history and created the template for modern CS:GO executes and team synergy.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "87-0 Immortalized",
-      "graffitiDescription": "The golden badge of Ninjas in Pyjamas unbroken reign.",
-      "starIndex": 2,
-      "position3D": [0, 0, -48],
-      "colorAccent": "#e58e26",
-      "rosterWinner": {
-        "teamName": "Ninjas in Pyjamas (NiP)",
-        "score": "87 - 0",
-        "players": [
-          { "nickname": "GeT_RiGhT", "realName": "Christopher Alesund", "role": "Lurker / Star", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.42, "highlightStats": "#1 Player in World 2013 & 2014" },
-          { "nickname": "f0rest", "realName": "Patrik Lindberg", "role": "Star Rifler / Secondary AWP", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.38, "highlightStats": "#2 Player in World 2013" },
-          { "nickname": "Xizt", "realName": "Richard Landström", "role": "In-Game Leader", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.15, "highlightStats": "Tactical mastermind" },
-          { "nickname": "friberg", "realName": "Adam Friberg", "role": "King of Banana / Entry", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.18, "highlightStats": "Inferno Banana King" },
-          { "nickname": "Fifflaren", "realName": "Robin Johansson", "role": "AWPer / Support", "country": "Sweden", "countryCode": "SE", "hltvRating": 0.98, "highlightStats": "Team backbone" }
-        ]
-      },
-      "stats": [
-        { "label": "LAN Maps Won In A Row", "value": "87 Maps" },
-        { "label": "Consecutive LAN Trophies", "value": "9 Trophies" },
-        { "label": "Streak Duration", "value": "258 Days" }
-      ],
-      "weaponModelType": "trophy"
-    },
-    {
-      "id": "boostmeister-overpass",
-      "title": "The Olofmeister Pixel Boost (\"Boostgate\")",
-      "subtitle": "The Most Controversial Counter-Strike Play in Major History",
-      "playerOrTeam": "Fnatic / olofmeister",
-      "era": "golden-csgo",
+      "id": "ems-katowice-2014",
+      "majorNumber": 2,
+      "name": "EMS One Katowice 2014",
       "year": 2014,
-      "date": "November 28, 2014",
-      "tournament": "DreamHack Winter 2014 Major Quarterfinal",
-      "map": "de_overpass",
-      "quote": "\"Fnatic with the illegal boost! He can see the entire map! LDLC have no idea where the shots are coming from!\"",
-      "commentators": "Anders Blume & Semmler",
-      "story": "Down 3-12 against LDLC on Overpass, Fnatic executed a secret three-man boost atop CT spawn truck that allowed Olof \"olofmeister\" Kajbjer to oversee B-site, water, and T spawn with a SCAR-20 and Scout. Fnatic came back to win 16-13, igniting a massive tournament controversy that led to a forfeit and Valve patching the geometry.",
-      "gameImpact": "Prompted Valve to add an official map graffiti warning sign and revolutionized map geometry checks.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "Overpass Balcony Warning Sign",
-      "graffitiDescription": "Official in-game sign reading \"Geländer übersteigen verboten!\" (Do not climb over railing).",
-      "starIndex": 3,
-      "position3D": [0, 0, -68],
-      "colorAccent": "#ff9f43",
-      "rosterWinner": {
-        "teamName": "Fnatic",
-        "score": "16 - 13 (Forfeited)",
-        "players": [
-          { "nickname": "olofmeister", "realName": "Olof Kajbjer", "role": "Star Rifler / Sniper", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.35, "highlightStats": "#1 Player in World 2015" },
-          { "nickname": "JW", "realName": "Jesper Wecksell", "role": "Aggressive AWPer", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.22, "highlightStats": "Major MVP" },
-          { "nickname": "flusha", "realName": "Robin Rönnquist", "role": "Lurker / Game Sense Master", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.28, "highlightStats": "Senior Vac Master" },
-          { "nickname": "KRIMZ", "realName": "Freddy Johansson", "role": "Support / Anchor", "country": "Sweden", "countryCode": "SE", "hltvRating": 1.26, "highlightStats": "Best CT Anchor" },
-          { "nickname": "pronax", "realName": "Markus Wallsten", "role": "In-Game Leader", "country": "Sweden", "countryCode": "SE", "hltvRating": 0.94, "highlightStats": "3x Major Winning IGL" }
-        ]
-      },
-      "stats": [
-        { "label": "Deficit Overcome", "value": "3 - 12 Comeback" },
-        { "label": "Map Elevation", "value": "Overlook entire map" },
-        { "label": "Resulting Major Titles", "value": "3 Major Crowns" }
+      "date": "Mar 13 – Mar 16, 2014",
+      "location": "Katowice, Poland",
+      "venue": "Spodek Arena",
+      "organizer": "ESL / Valve",
+      "prizePool": "$250,000 USD",
+      "era": "early-majors",
+      "starIndex": 2,
+      "position3D": [0, 0, -32],
+      "championTeam": "Virtus.pro",
+      "runnerUpTeam": "Ninjas in Pyjamas",
+      "seriesScore": "2 - 0",
+      "maps": [
+        { "mapName": "Mirage", "winnerScore": 16, "runnerUpScore": 9, "pickType": "Winner Pick" },
+        { "mapName": "Inferno", "winnerScore": 16, "runnerUpScore": 10, "pickType": "Runner-up Pick" }
       ],
-      "weaponModelType": "knife"
+      "officialMvp": {
+        "nickname": "pashaBiceps",
+        "realName": "Jarosław Jarząbkowski",
+        "country": "Poland",
+        "tournamentRating": 1.38,
+        "mvpKills": 132,
+        "mvpDeaths": 85
+      },
+      "roster": [
+        { "nickname": "pashaBiceps", "realName": "Jarosław Jarząbkowski", "country": "Poland", "countryCode": "PL", "role": "AWPer", "rating": 1.38, "kdDiff": "+47", "adr": 89.2, "kast": 78.4, "headshotPct": 36.8, "isMvp": true },
+        { "nickname": "Snax", "realName": "Janusz Pogorzelski", "country": "Poland", "countryCode": "PL", "role": "Rifler / Support", "rating": 1.34, "kdDiff": "+42", "adr": 86.5, "kast": 77.2, "headshotPct": 49.5 },
+        { "nickname": "byali", "realName": "Paweł Bieliński", "country": "Poland", "countryCode": "PL", "role": "Rifler / Entry", "rating": 1.26, "kdDiff": "+30", "adr": 81.3, "kast": 75.1, "headshotPct": 52.0 },
+        { "nickname": "TaZ", "realName": "Wiktor Wojtas", "country": "Poland", "countryCode": "PL", "role": "In-Game Leader", "rating": 1.10, "kdDiff": "+8", "adr": 72.4, "kast": 71.0, "headshotPct": 48.1 },
+        { "nickname": "NEO", "realName": "Filip Kubski", "country": "Poland", "countryCode": "PL", "role": "Rifler / Anchor", "rating": 1.08, "kdDiff": "+6", "adr": 70.8, "kast": 70.5, "headshotPct": 45.3 }
+      ],
+      "historicalFact": "Virtus.pro, the legendary Polish \"Golden Five\", powered through the Spodek arena in front of a home crowd to win Poland’s sole CS:GO Major title.",
+      "youtubeEmbedId": "DqM2tF5r8zE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DqM2tF5r8zE",
+      "trophyModelType": "trophy"
     },
     {
-      "id": "happy-deagle-ace",
-      "title": "Happy’s 0.1s Reaction Deagle Ace",
-      "subtitle": "The Most Viewed Counter-Strike Clip of All Time",
-      "playerOrTeam": "Team EnVyUs / Happy",
-      "era": "golden-csgo",
+      "id": "esl-cologne-2015",
+      "majorNumber": 6,
+      "name": "ESL One Cologne 2015",
       "year": 2015,
-      "date": "September 20, 2015",
-      "tournament": "DreamHack Open London 2015 Grand Final",
-      "map": "de_inferno",
-      "quote": "\"HAPPY WITH ONE! HAPPY WITH TWO! AND ANOTHER ONE, OH AND A THIRD! HAPPY! ARE YOU KIDDING ME?!\"",
-      "commentators": "Semmler & Anders Blume",
-      "story": "On Banana on Inferno against Team SoloMid (TSM), Vincent \"Happy\" Schopenhauer held the corner with a Desert Eagle through a thick wall of smoke. In less than 5 seconds, he landed four crisp headshots through smoke and flashes, finishing with an ace that broke the internet.",
-      "gameImpact": "Accumulated over 25 million views worldwide and defined the high-risk, high-reward power of the Deagle.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "The Deagle Precision Icon",
-      "graffitiDescription": "Commemorating the cleanest eco round deagle ace in tournament finals.",
+      "date": "Aug 20 – Aug 23, 2015",
+      "location": "Cologne, Germany",
+      "venue": "LANXESS Arena (\"Cathedral of Counter-Strike\")",
+      "organizer": "ESL / Valve",
+      "prizePool": "$250,000 USD",
+      "era": "early-majors",
+      "starIndex": 3,
+      "position3D": [0, 0, -48],
+      "championTeam": "Fnatic",
+      "runnerUpTeam": "Team EnVyUs",
+      "seriesScore": "2 - 0",
+      "maps": [
+        { "mapName": "Dust II", "winnerScore": 19, "runnerUpScore": 15, "pickType": "Runner-up Pick" },
+        { "mapName": "Cobblestone", "winnerScore": 16, "runnerUpScore": 7, "pickType": "Winner Pick" }
+      ],
+      "officialMvp": {
+        "nickname": "flusha",
+        "realName": "Robin Rönnquist",
+        "country": "Sweden",
+        "tournamentRating": 1.38,
+        "mvpKills": 146,
+        "mvpDeaths": 98
+      },
+      "roster": [
+        { "nickname": "flusha", "realName": "Robin Rönnquist", "country": "Sweden", "countryCode": "SE", "role": "Rifler / Support", "rating": 1.38, "kdDiff": "+48", "adr": 88.6, "kast": 78.9, "headshotPct": 46.2, "isMvp": true },
+        { "nickname": "olofmeister", "realName": "Olof Kajbjer", "country": "Sweden", "countryCode": "SE", "role": "Rifler / Entry", "rating": 1.31, "kdDiff": "+39", "adr": 85.1, "kast": 76.4, "headshotPct": 47.5 },
+        { "nickname": "KRIMZ", "realName": "Freddy Johansson", "country": "Sweden", "countryCode": "SE", "role": "Rifler / Anchor", "rating": 1.24, "kdDiff": "+28", "adr": 79.8, "kast": 77.0, "headshotPct": 41.2 },
+        { "nickname": "JW", "realName": "Jesper Wecksell", "country": "Sweden", "countryCode": "SE", "role": "AWPer", "rating": 1.15, "kdDiff": "+14", "adr": 74.5, "kast": 70.8, "headshotPct": 30.5 },
+        { "nickname": "pronax", "realName": "Markus Wallsten", "country": "Sweden", "countryCode": "SE", "role": "In-Game Leader", "rating": 0.96, "kdDiff": "-8", "adr": 63.2, "kast": 67.5, "headshotPct": 38.0 }
+      ],
+      "historicalFact": "Fnatic became the first team in history to win three Major championships (and back-to-back Katowice + Cologne 2015 titles).",
+      "youtubeEmbedId": "r53mK10nZ4k",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r53mK10nZ4k",
+      "trophyModelType": "trophy"
+    },
+    {
+      "id": "mlg-columbus-2016",
+      "majorNumber": 8,
+      "name": "MLG Major Championship: Columbus 2016",
+      "year": 2016,
+      "date": "Mar 29 – Apr 3, 2016",
+      "location": "Columbus, Ohio, USA",
+      "venue": "Nationwide Arena",
+      "organizer": "MLG / Valve",
+      "prizePool": "$1,000,000 USD",
+      "era": "golden-csgo",
       "starIndex": 4,
-      "position3D": [0, 0, -80],
-      "colorAccent": "#1dd1a1",
-      "rosterWinner": {
-        "teamName": "Team EnVyUs",
-        "score": "16 - 11",
-        "players": [
-          { "nickname": "Happy", "realName": "Vincent Schopenhauer", "role": "Lurker / IGL", "country": "France", "countryCode": "FR", "hltvRating": 1.34, "highlightStats": "5 Deagle Kills (4 through smoke)" },
-          { "nickname": "NBK-", "realName": "Nathan Schmitt", "role": "Support / Kingmaker", "country": "France", "countryCode": "FR", "hltvRating": 1.12, "highlightStats": "French CS legend" },
-          { "nickname": "kennyS", "realName": "Kenny Schrub", "role": "Star AWPer", "country": "France", "countryCode": "FR", "hltvRating": 1.31, "highlightStats": "Peak AWP speed" },
-          { "nickname": "apEX", "realName": "Dan Madesclaire", "role": "Entry Fragger", "country": "France", "countryCode": "FR", "hltvRating": 1.16, "highlightStats": "Unmatched aggression" },
-          { "nickname": "kioShiMa", "realName": "Fabien Fiey", "role": "Anchor", "country": "France", "countryCode": "FR", "hltvRating": 1.09, "highlightStats": "The Problem solver" }
-        ]
-      },
-      "stats": [
-        { "label": "Ace Duration", "value": "4.8 Seconds" },
-        { "label": "Headshot Accuracy", "value": "100% (5/5 Headshots)" },
-        { "label": "Global Video Views", "value": "30M+ Views" }
+      "position3D": [0, 0, -70],
+      "championTeam": "Luminosity Gaming",
+      "runnerUpTeam": "Natus Vincere",
+      "seriesScore": "2 - 0",
+      "maps": [
+        { "mapName": "Mirage", "winnerScore": 19, "runnerUpScore": 17, "pickType": "Runner-up Pick" },
+        { "mapName": "Overpass", "winnerScore": 16, "runnerUpScore": 2, "pickType": "Winner Pick" }
       ],
-      "weaponModelType": "deagle"
+      "officialMvp": {
+        "nickname": "coldzera",
+        "realName": "Marcelo David",
+        "country": "Brazil",
+        "tournamentRating": 1.36,
+        "mvpKills": 178,
+        "mvpDeaths": 114
+      },
+      "roster": [
+        { "nickname": "coldzera", "realName": "Marcelo David", "country": "Brazil", "countryCode": "BR", "role": "Rifler / Entry", "rating": 1.36, "kdDiff": "+64", "adr": 89.4, "kast": 79.2, "headshotPct": 49.8, "isMvp": true },
+        { "nickname": "FalleN", "realName": "Gabriel Toledo", "country": "Brazil", "countryCode": "BR", "role": "In-Game Leader", "rating": 1.25, "kdDiff": "+44", "adr": 79.6, "kast": 76.5, "headshotPct": 32.5 },
+        { "nickname": "fer", "realName": "Fernando Alvarenga", "country": "Brazil", "countryCode": "BR", "role": "Rifler / Support", "rating": 1.22, "kdDiff": "+36", "adr": 81.2, "kast": 74.0, "headshotPct": 47.1 },
+        { "nickname": "fnx", "realName": "Lincoln Lau", "country": "Brazil", "countryCode": "BR", "role": "Rifler / Anchor", "rating": 1.15, "kdDiff": "+20", "adr": 75.3, "kast": 75.8, "headshotPct": 44.0 },
+        { "nickname": "TACO", "realName": "Epitácio de Melo", "country": "Brazil", "countryCode": "BR", "role": "Rifler / Entry", "rating": 1.02, "kdDiff": "+4", "adr": 68.0, "kast": 70.2, "headshotPct": 46.2 }
+      ],
+      "historicalFact": "The first Major with a $1,000,000 prize pool. Luminosity Gaming became the first non-European team to win a Counter-Strike Major.",
+      "youtubeEmbedId": "Kmqy28y366A",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Kmqy28y366A",
+      "trophyModelType": "awp"
     },
     {
-      "id": "coldzera-jumping-awp",
-      "title": "Coldzera’s Jumping Double AWP Miracle",
-      "subtitle": "The Iconic B-Apartments Miracle at MLG Columbus 2016",
-      "playerOrTeam": "Luminosity Gaming / coldzera",
-      "era": "miracles-dynasty",
-      "year": 2016,
-      "date": "April 2, 2016",
-      "tournament": "MLG Columbus 2016 Major Semifinal",
-      "map": "de_mirage",
-      "quote": "\"WHAT IS THIS?! A JUMPING DOUBLE FROM COLD! WHAT IS HAPPENING IN THE APARTMENTS?! COLDZERA UNBELIEVABLE!\"",
-      "commentators": "James Bardolph & Daniel \"ddk\" Kapadia",
-      "story": "Facing match point at 9-15 against Team Liquid in the Major semifinal, Marcelo \"coldzera\" David held B-Apartments with an AWP. He got a jumping no-scope collateral that killed two players mid-air, then hit a third no-scope. Luminosity completed the overtime comeback, won the Major, and initiated Brazilian CS dominance.",
-      "gameImpact": "Valve added a permanent in-game graffiti of a winged AWP with four red skulls to Mirage B-site apartments.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "The Winged AWP Graffiti (Mirage B Apartments)",
-      "graffitiDescription": "A flying AWP with 4 skull halos commemorating the jumping collateral.",
-      "starIndex": 5,
-      "position3D": [0, 0, -96],
-      "colorAccent": "#00d2d3",
-      "rosterWinner": {
-        "teamName": "Luminosity Gaming",
-        "score": "19 - 17 (OT)",
-        "players": [
-          { "nickname": "coldzera", "realName": "Marcelo David", "role": "Star Rifler / Sniper", "country": "Brazil", "countryCode": "BR", "hltvRating": 1.54, "highlightStats": "#1 Player in World 2016 & 2017" },
-          { "nickname": "FalleN", "realName": "Gabriel Toledo", "role": "In-Game Leader / AWPer", "country": "Brazil", "countryCode": "BR", "hltvRating": 1.25, "highlightStats": "The Godfather of Brazilian CS" },
-          { "nickname": "fer", "realName": "Fernando Alvarenga", "role": "Aggressive Lurker", "country": "Brazil", "countryCode": "BR", "hltvRating": 1.28, "highlightStats": "Unstoppable push style" },
-          { "nickname": "fnx", "realName": "Lincoln Lau", "role": "Clutch Specialist", "country": "Brazil", "countryCode": "BR", "hltvRating": 1.14, "highlightStats": "100% Major winrate at 2 Majors" },
-          { "nickname": "TACO", "realName": "Epitácio de Melo", "role": "Entry / Bait", "country": "Brazil", "countryCode": "BR", "hltvRating": 1.02, "highlightStats": "Unselfish space maker" }
-        ]
-      },
-      "stats": [
-        { "label": "Score at Time of Play", "value": "9 - 15 Match Point" },
-        { "label": "Final Map Score", "value": "19 - 17 (Win in OT)" },
-        { "label": "Kills in Sequence", "value": "4 Kills (1 Collateral)" }
-      ],
-      "weaponModelType": "awp"
-    },
-    {
-      "id": "s1mple-falling-noscope",
-      "title": "s1mple’s Falling No-Scope Heaven Drop",
-      "subtitle": "The Definition of Absolute Audacity at ESL One Cologne 2016",
-      "playerOrTeam": "Team Liquid / s1mple",
-      "era": "miracles-dynasty",
-      "year": 2016,
-      "date": "July 9, 2016",
-      "tournament": "ESL One Cologne 2016 Major Semifinal",
-      "map": "de_cache",
-      "quote": "\"THIS IS NOT FPL, THIS IS A MAJOR! S1MPLE FALLS FROM HEAVEN AND NO-SCOPES TWO PLAYERS!\"",
-      "commentators": "James Bardolph & Daniel \"ddk\" Kapadia",
-      "story": "Clutching a 1v2 on Cache B-site against Fnatic’s dennis and KRIMZ, 18-year-old Aleksandr \"s1mple\" Kostyliev jumped off heaven balcony and no-scoped dennis mid-air, then immediately no-scoped KRIMZ across the site without scoping in once.",
-      "gameImpact": "Valve etched a falling winged angel graffiti onto Cache B-site wall; s1mple tattooed the graffiti onto his shoulder.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "The Falling Angel Graffiti (Cache B-Site)",
-      "graffitiDescription": "A descending angel with crosshair wings and AWP rifle overlooking B Site.",
-      "starIndex": 6,
-      "position3D": [0, 0, -110],
-      "colorAccent": "#54a0ff",
-      "rosterWinner": {
-        "teamName": "Team Liquid",
-        "score": "16 - 11",
-        "players": [
-          { "nickname": "s1mple", "realName": "Aleksandr Kostyliev", "role": "The GOAT / Star AWPer", "country": "Ukraine", "countryCode": "UA", "hltvRating": 1.48, "highlightStats": "3x #1 Player in World (2018, 2021, 2022)" },
-          { "nickname": "EliGE", "realName": "Jonathan Jablonowski", "role": "Entry Rifler", "country": "United States", "countryCode": "US", "hltvRating": 1.26, "highlightStats": "Top 5 player world 2019" },
-          { "nickname": "nitr0", "realName": "Nicholas Cannella", "role": "In-Game Leader", "country": "United States", "countryCode": "US", "hltvRating": 1.05, "highlightStats": "Captain America" },
-          { "nickname": "Hiko", "realName": "Spencer Martin", "role": "Clutch Anchor", "country": "United States", "countryCode": "US", "hltvRating": 1.10, "highlightStats": "Inhuman reactions" },
-          { "nickname": "jdm64", "realName": "Josh Marzano", "role": "Primary Sniper", "country": "United States", "countryCode": "US", "hltvRating": 1.08, "highlightStats": "Lounging AWPer" }
-        ]
-      },
-      "stats": [
-        { "label": "Scope Time", "value": "0.00 Seconds" },
-        { "label": "Airborne Distance", "value": "12 ft Drop" },
-        { "label": "Legacy Tattoo", "value": "Tattooed on s1mple’s Arm" }
-      ],
-      "weaponModelType": "awp"
-    },
-    {
-      "id": "cloud9-boston-major",
-      "title": "Cloud9 Boston Major 2018 Miracle",
-      "subtitle": "\"Stewie2k Holds Alone on B! But Look at the Time!\"",
-      "playerOrTeam": "Cloud9 / Stewie2k, Tarik, Skadoodle",
-      "era": "miracles-dynasty",
+      "id": "eleague-boston-2018",
+      "majorNumber": 12,
+      "name": "ELEAGUE Major: Boston 2018",
       "year": 2018,
-      "date": "January 28, 2018",
-      "tournament": "ELEAGUE Major: Boston 2018 Grand Final",
-      "map": "de_inferno (Map 3 Decider)",
-      "quote": "\"BUT LOOK AT THE TIME! There’s four seconds to plant the bomb! Stewie’s won the round! Boston is going crazy! Cloud9 have done it!\"",
-      "commentators": "James Bardolph & Daniel \"ddk\" Kapadia",
-      "story": "Down 11-15 on Inferno against the European superteam FaZe Clan (NiKo, GuardiaN, olofmeister, rain, karrigan), North America’s Cloud9 staged a legendary comeback. In round 30, Jacky \"Stewie2k\" Yip held B-site with an AWP against a four-man execute, forcing overtime and giving North America its first and only CS:GO Major title.",
-      "gameImpact": "Cemented the greatest finals crowd atmosphere in esports history and proved underdog resilience.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "The Boston Major Banner",
-      "graffitiDescription": "Commemorating North America’s only Major championship crown.",
-      "starIndex": 7,
-      "position3D": [0, 0, -124],
-      "colorAccent": "#0984e3",
-      "rosterWinner": {
-        "teamName": "Cloud9 (Boston Major Champions)",
-        "score": "22 - 19 (Double OT)",
-        "players": [
-          { "nickname": "tarik", "realName": "Tarik Celik", "role": "Major MVP / Entry", "country": "United States", "countryCode": "US", "hltvRating": 1.32, "highlightStats": "Boston Major MVP" },
-          { "nickname": "Stewie2k", "realName": "Jacky Yip", "role": "Smoke Criminal / Secondary AWP", "country": "United States", "countryCode": "US", "hltvRating": 1.25, "highlightStats": "B-Site savior in Round 30" },
-          { "nickname": "Skadoodle", "realName": "Tyler Latham", "role": "Primary AWPer", "country": "United States", "countryCode": "US", "hltvRating": 1.15, "highlightStats": "\"I'm not crying, you're crying\"" },
-          { "nickname": "autimatic", "realName": "Timothy Ta", "role": "Lurker / Anchor", "country": "United States", "countryCode": "US", "hltvRating": 1.24, "highlightStats": "Mr. Consistent" },
-          { "nickname": "RUSH", "realName": "William Wierzba", "role": "Hard Entry / Support", "country": "United States", "countryCode": "US", "hltvRating": 1.08, "highlightStats": "First contact initiator" }
-        ]
-      },
-      "stats": [
-        { "label": "Deficit Overcome", "value": "11 - 15 Comeback" },
-        { "label": "Overtime Rounds", "value": "Double Overtime (22-19)" },
-        { "label": "NA Major Titles", "value": "1st in History" }
+      "date": "Jan 19 – Jan 28, 2018",
+      "location": "Boston, Massachusetts, USA",
+      "venue": "Agganis Arena",
+      "organizer": "ELEAGUE / Valve",
+      "prizePool": "$1,000,000 USD",
+      "era": "astralis-dynasty",
+      "starIndex": 5,
+      "position3D": [0, 0, -110],
+      "championTeam": "Cloud9",
+      "runnerUpTeam": "FaZe Clan",
+      "seriesScore": "2 - 1",
+      "maps": [
+        { "mapName": "Mirage", "winnerScore": 14, "runnerUpScore": 16, "pickType": "Runner-up Pick" },
+        { "mapName": "Overpass", "winnerScore": 16, "runnerUpScore": 10, "pickType": "Winner Pick" },
+        { "mapName": "Inferno", "winnerScore": 22, "runnerUpScore": 19, "pickType": "Decider" }
       ],
-      "weaponModelType": "awp"
+      "officialMvp": {
+        "nickname": "tarik",
+        "realName": "Tarik Celik",
+        "country": "United States",
+        "tournamentRating": 1.22,
+        "mvpKills": 172,
+        "mvpDeaths": 138
+      },
+      "roster": [
+        { "nickname": "tarik", "realName": "Tarik Celik", "country": "United States", "countryCode": "US", "role": "In-Game Leader", "rating": 1.22, "kdDiff": "+34", "adr": 83.5, "kast": 74.8, "headshotPct": 48.5, "isMvp": true },
+        { "nickname": "Stewie2k", "realName": "Jacky Yip", "country": "United States", "countryCode": "US", "role": "Rifler / Entry", "rating": 1.20, "kdDiff": "+28", "adr": 81.4, "kast": 73.2, "headshotPct": 45.0 },
+        { "nickname": "autimatic", "realName": "Timothy Ta", "country": "United States", "countryCode": "US", "role": "Rifler / Support", "rating": 1.21, "kdDiff": "+30", "adr": 80.8, "kast": 75.6, "headshotPct": 47.2 },
+        { "nickname": "Skadoodle", "realName": "Tyler Latham", "country": "United States", "countryCode": "US", "role": "AWPer", "rating": 1.15, "kdDiff": "+24", "adr": 72.1, "kast": 76.0, "headshotPct": 28.5 },
+        { "nickname": "RUSH", "realName": "William Wierzba", "country": "United States", "countryCode": "US", "role": "Rifler / Anchor", "rating": 1.05, "kdDiff": "+6", "adr": 69.4, "kast": 71.5, "headshotPct": 51.2 }
+      ],
+      "historicalFact": "North America’s first and only CS:GO Major title. Cloud9 came back from 11-15 on Map 3 against FaZe Clan in double overtime.",
+      "youtubeEmbedId": "7Q3Z86hR46k",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7Q3Z86hR46k",
+      "trophyModelType": "awp"
     },
     {
-      "id": "astralis-era-dynasty",
-      "title": "The Astralis Era & 4x Major Greatness",
-      "subtitle": "The Complete Tactical Mastery and 3 Consecutive Major Crowns",
-      "playerOrTeam": "Astralis (dev1ce, dupreeh, gla1ve, Xyp9x, Magisk)",
-      "era": "miracles-dynasty",
+      "id": "iem-katowice-2019",
+      "majorNumber": 14,
+      "name": "IEM Katowice Major 2019",
       "year": 2019,
-      "date": "2017 – 2019",
-      "tournament": "Atlanta, London, Katowice, Berlin Majors",
-      "map": "de_nuke (31-0 LAN streak), de_inferno",
-      "quote": "\"Astralis have redefined how Counter-Strike is played at every fundamental level.\"",
-      "commentators": "Machine & SPUNJ",
-      "story": "Led by in-game leader Lukas \"gla1ve\" Rossander and coach zonic, Astralis built the most dominant tactical machine in CS history. With dev1ce’s clinical sniping, Xyp9x’s \"Clutch Minister\" composure, and dupreeh & Magisk’s firepower, Astralis won 4 Majors—including three consecutive titles (FaceIT London 2018, IEM Katowice 2019, StarLadder Berlin 2019).",
-      "gameImpact": "Invented modern utility usage, line-ups, economy management, and established the gold standard for sports psychology.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "The 4-Star Red Star Monument",
-      "graffitiDescription": "The 4 Major Stars inscribed in esports lore.",
-      "starIndex": 8,
-      "position3D": [0, 0, -136],
-      "colorAccent": "#e74c3c",
-      "rosterWinner": {
-        "teamName": "Astralis (4x Major Dynasty)",
-        "score": "4x Major Champions",
-        "players": [
-          { "nickname": "dev1ce", "realName": "Nicolai Reedtz", "role": "Clinical AWPer", "country": "Denmark", "countryCode": "DK", "hltvRating": 1.36, "highlightStats": "2x Major MVP / 19 MVPs total" },
-          { "nickname": "dupreeh", "realName": "Peter Rasmussen", "role": "Entry Fragger", "country": "Denmark", "countryCode": "DK", "hltvRating": 1.20, "highlightStats": "Only player with 5 Major trophies" },
-          { "nickname": "gla1ve", "realName": "Lukas Rossander", "role": "In-Game Leader", "country": "Denmark", "countryCode": "DK", "hltvRating": 1.12, "highlightStats": "Greatest tactical IGL ever" },
-          { "nickname": "Magisk", "realName": "Emil Reif", "role": "Star Anchor", "country": "Denmark", "countryCode": "DK", "hltvRating": 1.24, "highlightStats": "Katowice Major MVP" },
-          { "nickname": "Xyp9x", "realName": "Andreas Højsleth", "role": "Clutch Minister", "country": "Denmark", "countryCode": "DK", "hltvRating": 1.10, "highlightStats": "Highest 1vX clutch conversion in CS" }
-        ]
-      },
-      "stats": [
-        { "label": "Major Championships", "value": "4 Major Titles (3 In A Row)" },
-        { "label": "Nuke LAN Win Streak", "value": "31 Consecutive Maps" },
-        { "label": "Grand Slam Season 1", "value": "$1,000,000 Bonus Won" }
+      "date": "Feb 13 – Mar 3, 2019",
+      "location": "Katowice, Poland",
+      "venue": "Spodek Arena",
+      "organizer": "ESL / Valve",
+      "prizePool": "$1,000,000 USD",
+      "era": "astralis-dynasty",
+      "starIndex": 6,
+      "position3D": [0, 0, -135],
+      "championTeam": "Astralis",
+      "runnerUpTeam": "ENCE",
+      "seriesScore": "2 - 0",
+      "maps": [
+        { "mapName": "Train", "winnerScore": 16, "runnerUpScore": 11, "pickType": "Runner-up Pick" },
+        { "mapName": "Inferno", "winnerScore": 16, "runnerUpScore": 4, "pickType": "Winner Pick" }
       ],
-      "weaponModelType": "trophy"
+      "officialMvp": {
+        "nickname": "Magisk",
+        "realName": "Emil Reif",
+        "country": "Denmark",
+        "tournamentRating": 1.28,
+        "mvpKills": 182,
+        "mvpDeaths": 122
+      },
+      "roster": [
+        { "nickname": "Magisk", "realName": "Emil Reif", "country": "Denmark", "countryCode": "DK", "role": "Rifler / Anchor", "rating": 1.28, "kdDiff": "+60", "adr": 85.3, "kast": 78.4, "headshotPct": 51.5, "isMvp": true },
+        { "nickname": "dev1ce", "realName": "Nicolai Reedtz", "country": "Denmark", "countryCode": "DK", "role": "AWPer", "rating": 1.26, "kdDiff": "+54", "adr": 80.9, "kast": 77.2, "headshotPct": 34.2 },
+        { "nickname": "dupreeh", "realName": "Peter Rasmussen", "country": "Denmark", "countryCode": "DK", "role": "Rifler / Entry", "rating": 1.18, "kdDiff": "+32", "adr": 78.5, "kast": 74.0, "headshotPct": 49.0 },
+        { "nickname": "Xyp9x", "realName": "Andreas Højsleth", "country": "Denmark", "countryCode": "DK", "role": "Rifler / Support", "rating": 1.15, "kdDiff": "+26", "adr": 72.8, "kast": 79.5, "headshotPct": 43.8 },
+        { "nickname": "gla1ve", "realName": "Lukas Rossander", "country": "Denmark", "countryCode": "DK", "role": "In-Game Leader", "rating": 1.08, "kdDiff": "+12", "adr": 71.0, "kast": 72.4, "headshotPct": 46.0 }
+      ],
+      "historicalFact": "Part of Astralis’ historic three-consecutive-Major streak (London 2018, Katowice 2019, Berlin 2019). Astralis only lost 1 map in the entire tournament.",
+      "youtubeEmbedId": "r53mK10nZ4k",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r53mK10nZ4k",
+      "trophyModelType": "trophy"
     },
     {
-      "id": "navi-stockholm-undefeated",
-      "title": "NAVI’s Flawless Major Run & s1mple’s Crown",
-      "subtitle": "The Undefeated Major Run Without Dropping a Single Map",
-      "playerOrTeam": "Natus Vincere (NAVI)",
-      "era": "cs2-modern",
+      "id": "pgl-stockholm-2021",
+      "majorNumber": 16,
+      "name": "PGL Major Stockholm 2021",
       "year": 2021,
-      "date": "November 7, 2021",
-      "tournament": "PGL Major Stockholm 2021 Grand Final",
-      "map": "de_nuke (19-15 vs G2)",
-      "quote": "\"S1MPLE DOES IT! THE GREATEST PLAYER TO EVER TOUCH COUNTER-STRIKE LIFTS HIS MAJOR TROPHY!\"",
-      "commentators": "Machine & SPUNJ / Anders & moses",
-      "story": "At the PGL Stockholm Major 2021—the first Major in over two years—NAVI delivered the most dominant tournament run in CS history. They did not drop a single map across the entire championship (10-0 map score), and s1mple achieved his crowning career moment with a staggering 1.47 HLTV rating.",
-      "gameImpact": "The only team in CS history to win a Major without dropping a single map.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "The Stockholm Golden Shield",
-      "graffitiDescription": "Commemorating the 10-0 undefeated Major masterpiece.",
-      "starIndex": 9,
-      "position3D": [0, 0, -154],
-      "colorAccent": "#f1c40f",
-      "rosterWinner": {
-        "teamName": "Natus Vincere (NAVI)",
-        "score": "2 - 0 (10-0 Major Map Run)",
-        "players": [
-          { "nickname": "s1mple", "realName": "Aleksandr Kostyliev", "role": "Major MVP / AWPer", "country": "Ukraine", "countryCode": "UA", "hltvRating": 1.47, "highlightStats": "Stockholm Major MVP" },
-          { "nickname": "electronic", "realName": "Denis Sharipov", "role": "Secondary Fragger", "country": "Russia", "countryCode": "RU", "hltvRating": 1.28, "highlightStats": "Top 5 player world" },
-          { "nickname": "b1t", "realName": "Valeriy Vakhovskiy", "role": "Headshot Prodigy", "country": "Ukraine", "countryCode": "UA", "hltvRating": 1.22, "highlightStats": "68% Headshot Percentage" },
-          { "nickname": "Boombl4", "realName": "Kirill Mikhailov", "role": "In-Game Leader", "country": "Russia", "countryCode": "RU", "hltvRating": 1.08, "highlightStats": "Aggressive space creator" },
-          { "nickname": "Perfecto", "realName": "Ilya Zalutskiy", "role": "Clutch Anchor", "country": "Russia", "countryCode": "RU", "hltvRating": 1.12, "highlightStats": "Highest survival rate in tournament" }
-        ]
-      },
-      "stats": [
-        { "label": "Map Record at Major", "value": "10 - 0 Undefeated" },
-        { "label": "s1mple Tournament Rating", "value": "1.47 HLTV Rating" },
-        { "label": "Grand Prize Won", "value": "$1,000,000 USD" }
+      "date": "Oct 26 – Nov 7, 2021",
+      "location": "Stockholm, Sweden",
+      "venue": "Avicii Arena",
+      "organizer": "PGL / Valve",
+      "prizePool": "$2,000,000 USD",
+      "era": "modern-majors",
+      "starIndex": 7,
+      "position3D": [0, 0, -165],
+      "championTeam": "Natus Vincere",
+      "runnerUpTeam": "G2 Esports",
+      "seriesScore": "2 - 0",
+      "maps": [
+        { "mapName": "Ancient", "winnerScore": 16, "runnerUpScore": 11, "pickType": "Runner-up Pick" },
+        { "mapName": "Nuke", "winnerScore": 22, "runnerUpScore": 19, "pickType": "Winner Pick" }
       ],
-      "weaponModelType": "trophy"
+      "officialMvp": {
+        "nickname": "s1mple",
+        "realName": "Aleksandr Kostyliev",
+        "country": "Ukraine",
+        "tournamentRating": 1.47,
+        "mvpKills": 206,
+        "mvpDeaths": 122
+      },
+      "roster": [
+        { "nickname": "s1mple", "realName": "Aleksandr Kostyliev", "country": "Ukraine", "countryCode": "UA", "role": "AWPer", "rating": 1.47, "kdDiff": "+84", "adr": 93.8, "kast": 78.8, "headshotPct": 41.5, isMvp: true },
+        { "nickname": "electronic", "realName": "Denis Sharipov", "country": "Russia", "countryCode": "RU", "role": "Rifler / Entry", "rating": 1.28, "kdDiff": "+48", "adr": 84.6, "kast": 76.5, "headshotPct": 53.2 },
+        { "nickname": "b1t", "realName": "Valeriy Vakhovskiy", "country": "Ukraine", "countryCode": "UA", "role": "Rifler / Support", "rating": 1.21, "kdDiff": "+36", "adr": 78.4, "kast": 75.2, "headshotPct": 69.4 },
+        { "nickname": "Perfecto", "realName": "Ilya Zalutskiy", "country": "Russia", "countryCode": "RU", "role": "Rifler / Anchor", "rating": 1.09, "kdDiff": "+18", "adr": 68.2, "kast": 81.2, "headshotPct": 42.8 },
+        { "nickname": "Boombl4", "realName": "Kirill Mikhailov", "country": "Russia", "countryCode": "RU", "role": "In-Game Leader", "rating": 1.05, "kdDiff": "+6", "adr": 71.5, "kast": 71.0, "headshotPct": 48.0 }
+      ],
+      "historicalFact": "The only team in Counter-Strike history to win a Major without dropping a single map (10-0 map score throughout the event).",
+      "youtubeEmbedId": "qjKjJ7z2r_8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qjKjJ7z2r_8",
+      "trophyModelType": "trophy"
     },
     {
-      "id": "vitality-paris-cs2",
-      "title": "Vitality’s Paris Major & The CS2 Dawn",
-      "subtitle": "The Final CS:GO Major in Paris and the Sub-Tick Era",
-      "playerOrTeam": "Team Vitality / ZywOo, apEX, dupreeh, Spinx, Magisk",
-      "era": "cs2-modern",
+      "id": "blast-paris-2023",
+      "majorNumber": 19,
+      "name": "BLAST.tv Paris Major 2023",
       "year": 2023,
-      "date": "May 21, 2023",
-      "tournament": "BLAST.tv Paris Major 2023 Grand Final",
-      "map": "de_mirage & de_overpass",
-      "quote": "\"ZYWOO! THE CHOSEN ONE IS THE CHAMPION OF THE LAST CS:GO MAJOR IN PARIS!\"",
-      "commentators": "Machine & SPUNJ / Scrawny & launders",
-      "story": "In front of a roaring home crowd in the Accor Arena in Paris, Mathieu \"ZywOo\" Herbaut and Team Vitality lifted the final CS:GO Major trophy in history without dropping a map in playoffs. This momentous event marked the grand conclusion of the CS:GO era and ushered in Counter-Strike 2.",
-      "gameImpact": "Closed the 11-year legacy of CS:GO and passed the torch to Counter-Strike 2 sub-tick and responsive smoke grenades.",
-      "videoEmbedId": "r53mK10nZ4k",
-      "graffitiTitle": "The Paris Major Golden Crest",
-      "graffitiDescription": "The final CS:GO Major trophy before the dawn of CS2.",
-      "starIndex": 10,
-      "position3D": [0, 0, -170],
-      "colorAccent": "#ffd32a",
-      "rosterWinner": {
-        "teamName": "Team Vitality (Paris Major Champions)",
-        "score": "2 - 0 vs GamerLegion",
-        "players": [
-          { "nickname": "ZywOo", "realName": "Mathieu Herbaut", "role": "The Chosen One / AWPer", "country": "France", "countryCode": "FR", "hltvRating": 1.39, "highlightStats": "Paris Major MVP / #1 in World" },
-          { "nickname": "apEX", "realName": "Dan Madesclaire", "role": "In-Game Leader", "country": "France", "countryCode": "FR", "hltvRating": 1.06, "highlightStats": "Major Champion IGL" },
-          { "nickname": "Spinx", "realName": "Lotan Giladi", "role": "Lurker", "country": "Israel", "countryCode": "IL", "hltvRating": 1.24, "highlightStats": "First Israeli Major Champion" },
-          { "nickname": "Magisk", "realName": "Emil Reif", "role": "Anchor", "country": "Denmark", "countryCode": "DK", "hltvRating": 1.18, "highlightStats": "4th Major Title" },
-          { "nickname": "dupreeh", "realName": "Peter Rasmussen", "role": "Entry Fragger", "country": "Denmark", "countryCode": "DK", "hltvRating": 1.10, "highlightStats": "Historic 5th Major Title" }
-        ]
-      },
-      "stats": [
-        { "label": "Paris Arena Audience", "value": "12,000+ Fans Live" },
-        { "label": "dupreeh Record", "value": "5x Major Champion" },
-        { "label": "Transition to CS2", "value": "Final CS:GO Major" }
+      "date": "May 8 – May 21, 2023",
+      "location": "Paris, France",
+      "venue": "Accor Arena",
+      "organizer": "BLAST / Valve",
+      "prizePool": "$1,250,000 USD",
+      "era": "modern-majors",
+      "starIndex": 8,
+      "position3D": [0, 0, -188],
+      "championTeam": "Team Vitality",
+      "runnerUpTeam": "GamerLegion",
+      "seriesScore": "2 - 0",
+      "maps": [
+        { "mapName": "Overpass", "winnerScore": 16, "runnerUpScore": 6, "pickType": "Runner-up Pick" },
+        { "mapName": "Nuke", "winnerScore": 16, "runnerUpScore": 13, "pickType": "Winner Pick" }
       ],
-      "weaponModelType": "trophy"
+      "officialMvp": {
+        "nickname": "ZywOo",
+        "realName": "Mathieu Herbaut",
+        "country": "France",
+        "tournamentRating": 1.39,
+        "mvpKills": 194,
+        "mvpDeaths": 118
+      },
+      "roster": [
+        { "nickname": "ZywOo", "realName": "Mathieu Herbaut", "country": "France", "countryCode": "FR", "role": "AWPer", "rating": 1.39, "kdDiff": "+76", "adr": 89.5, "kast": 79.4, "headshotPct": 40.2, isMvp: true },
+        { "nickname": "Spinx", "realName": "Lotan Giladi", "country": "Israel", "countryCode": "IL", "role": "Rifler / Entry", "rating": 1.24, "kdDiff": "+42", "adr": 82.1, "kast": 75.0, "headshotPct": 56.4 },
+        { "nickname": "Magisk", "realName": "Emil Reif", "country": "Denmark", "countryCode": "DK", "role": "Rifler / Anchor", "rating": 1.18, "kdDiff": "+28", "adr": 77.4, "kast": 76.2, "headshotPct": 49.8 },
+        { "nickname": "dupreeh", "realName": "Peter Rasmussen", "country": "Denmark", "countryCode": "DK", "role": "Rifler / Support", "rating": 1.10, "kdDiff": "+14", "adr": 72.8, "kast": 72.5, "headshotPct": 48.0 },
+        { "nickname": "apEX", "realName": "Dan Madesclaire", "country": "France", "countryCode": "FR", "role": "In-Game Leader", "rating": 1.06, "kdDiff": "+4", "adr": 71.0, "kast": 70.8, "headshotPct": 44.5 }
+      ],
+      "historicalFact": "The 19th and final CS:GO Major in history before the transition to Counter-Strike 2. Peter \"dupreeh\" Rasmussen won his record 5th Major championship.",
+      "youtubeEmbedId": "r53mK10nZ4k",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r53mK10nZ4k",
+      "trophyModelType": "trophy"
     }
   ]
 }

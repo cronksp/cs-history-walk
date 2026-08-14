@@ -4,12 +4,12 @@ import { NavigationOverlay } from './components/hud/NavigationOverlay';
 import { TimelineBar } from './components/hud/TimelineBar';
 import { RadarMap } from './components/hud/RadarMap';
 import { ExhibitModal } from './components/hud/ExhibitModal';
-import { ExhibitMoment } from './types';
+import { MajorTournamentExhibit } from './types';
 import { soundEffects } from './components/hud/SoundEffects';
 
 export const App: React.FC = () => {
-  const [selectedExhibit, setSelectedExhibit] = useState<ExhibitMoment | null>(null);
-  const [nearbyExhibit, setNearbyExhibit] = useState<ExhibitMoment | null>(null);
+  const [selectedExhibit, setSelectedExhibit] = useState<MajorTournamentExhibit | null>(null);
+  const [nearbyExhibit, setNearbyExhibit] = useState<MajorTournamentExhibit | null>(null);
   const [cameraMode, setCameraMode] = useState<'fps' | 'tps'>('fps');
   const [isMuted, setIsMuted] = useState(false);
   const [targetZPosition, setTargetZPosition] = useState<number | null>(null);
@@ -23,7 +23,10 @@ export const App: React.FC = () => {
     setCameraMode((prev) => (prev === 'fps' ? 'tps' : 'fps'));
   }, []);
 
-  const handleSelectExhibit = useCallback((exhibit: ExhibitMoment) => {
+  const handleSelectExhibit = useCallback((exhibit: MajorTournamentExhibit) => {
+    if (document.pointerLockElement) {
+      document.exitPointerLock();
+    }
     soundEffects.playInspectSwoosh();
     setSelectedExhibit(exhibit);
   }, []);
@@ -41,8 +44,8 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#06090f] text-slate-100 select-none">
-      {/* 3D Canvas Scene */}
+    <div className="relative w-screen h-screen overflow-hidden bg-[#0d121c] text-slate-100 select-none">
+      {/* 3D Museum Canvas */}
       <MuseumScene
         selectedExhibit={selectedExhibit}
         nearbyExhibit={nearbyExhibit}
@@ -54,7 +57,7 @@ export const App: React.FC = () => {
         onFlyThroughComplete={handleFlyThroughComplete}
       />
 
-      {/* Main HUD Overlays (Hidden while modal is open to maximize viewing area) */}
+      {/* Main HUD Overlays (Hidden while modal is open to ensure clean viewing) */}
       {!selectedExhibit && (
         <>
           <NavigationOverlay
@@ -66,7 +69,7 @@ export const App: React.FC = () => {
             onOpenExhibit={handleSelectExhibit}
           />
 
-          {/* Top Right Radar Minimap */}
+          {/* Top Right Radar Map */}
           <div className="absolute top-20 right-6 z-30 pointer-events-auto hidden md:block">
             <RadarMap
               nearbyExhibit={nearbyExhibit}
@@ -84,7 +87,7 @@ export const App: React.FC = () => {
         </>
       )}
 
-      {/* Interactive Deep-Dive Modal Theater */}
+      {/* Interactive Match & Roster Details Modal */}
       <ExhibitModal
         exhibit={selectedExhibit}
         onClose={handleCloseModal}

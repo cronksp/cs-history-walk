@@ -1,13 +1,13 @@
 import React from 'react';
 import { Text } from '@react-three/drei';
-import { ExhibitMoment } from '../../types';
+import { MajorTournamentExhibit } from '../../types';
 import { TrophyModel3D } from './TrophyModel3D';
 
 interface ExhibitStation3DProps {
-  exhibit: ExhibitMoment;
+  exhibit: MajorTournamentExhibit;
   isSelected: boolean;
   isNearby: boolean;
-  onSelect: (exhibit: ExhibitMoment) => void;
+  onSelect: (exhibit: MajorTournamentExhibit) => void;
 }
 
 export const ExhibitStation3D: React.FC<ExhibitStation3DProps> = ({
@@ -31,97 +31,92 @@ export const ExhibitStation3D: React.FC<ExhibitStation3DProps> = ({
     >
       {/* Museum Pedestal Plinth Base */}
       <mesh position={[0, 0.45, 0]}>
-        <cylinderGeometry args={[0.95, 1.15, 0.9, 32]} />
+        <cylinderGeometry args={[0.9, 1.1, 0.9, 24]} />
         <meshStandardMaterial 
-          color="#161d2a" 
-          roughness={0.25} 
-          metalness={0.7} 
+          color="#151b26" 
+          roughness={0.4} 
+          metalness={0.4} 
         />
       </mesh>
 
-      {/* Neon Glow Ring on Pedestal */}
+      {/* Top Brushed Brass Trim */}
       <mesh position={[0, 0.91, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.8, 0.9, 32]} />
-        <meshBasicMaterial 
-          color={exhibit.colorAccent} 
-        />
+        <ringGeometry args={[0.82, 0.9, 32]} />
+        <meshStandardMaterial color="#c59b27" metalness={0.9} roughness={0.2} />
       </mesh>
 
-      {/* Floating 3D Weapon / Trophy Artifact */}
+      {/* 3D Major Trophy / Weapon Display */}
       <group position={[0, 1.8, 0]}>
         <TrophyModel3D 
-          type={exhibit.weaponModelType || 'trophy'} 
-          color={exhibit.colorAccent} 
+          type={exhibit.trophyModelType || 'trophy'} 
+          color="#f1c40f" 
           isHovered={isNearby || isSelected} 
         />
       </group>
 
-      {/* Downward Museum Spotlight */}
-      <pointLight 
-        position={[0, 3.2, 0]} 
-        color={exhibit.colorAccent}
-        intensity={isNearby ? 6.0 : 3.0}
-        distance={9}
-      />
-
-      {/* Floating Holographic Info Banner */}
-      <group position={[0, 3.1, 0]}>
-        {/* Hologram Backing Glass */}
+      {/* Museum Gallery Information Plaque */}
+      <group position={[0, 3.2, 0]}>
+        {/* Plaque Backing */}
         <mesh position={[0, 0, 0]}>
-          <planeGeometry args={[3.0, 1.3]} />
+          <planeGeometry args={[3.2, 1.4]} />
           <meshStandardMaterial 
-            color="#0d131f" 
-            roughness={0.1} 
-            metalness={0.8}
-            transparent
-            opacity={0.92}
+            color="#0f1420" 
+            roughness={0.3} 
+            metalness={0.5}
           />
         </mesh>
 
-        {/* Glowing border */}
-        <mesh position={[0, 0, 0.01]}>
-          <planeGeometry args={[3.06, 1.36]} />
-          <meshBasicMaterial 
-            color={exhibit.colorAccent} 
-            wireframe 
-          />
+        {/* Brass Border Rim */}
+        <mesh position={[0, 0, 0.005]}>
+          <planeGeometry args={[3.24, 1.44]} />
+          <meshBasicMaterial color={isNearby ? '#f1c40f' : '#84651e'} wireframe />
         </mesh>
 
-        {/* Title */}
+        {/* Tournament Name */}
         <Text
-          position={[0, 0.38, 0.03]}
-          fontSize={0.17}
+          position={[0, 0.45, 0.02]}
+          fontSize={0.16}
           color="#ffffff"
           anchorX="center"
           anchorY="middle"
-          maxWidth={2.8}
+          maxWidth={3.0}
           textAlign="center"
+          letterSpacing={0.04}
         >
-          {exhibit.title.toUpperCase()}
+          {exhibit.name.toUpperCase()}
         </Text>
 
-        {/* Subtitle / Quote Snippet */}
+        {/* Grand Final Matchup & Score */}
         <Text
-          position={[0, 0.02, 0.03]}
+          position={[0, 0.14, 0.02]}
+          fontSize={0.13}
+          color="#f5cd79"
+          anchorX="center"
+          anchorY="middle"
+        >
+          {`FINAL: ${exhibit.championTeam} ${exhibit.seriesScore} ${exhibit.runnerUpTeam}`}
+        </Text>
+
+        {/* Official MVP Award */}
+        <Text
+          position={[0, -0.14, 0.02]}
           fontSize={0.11}
-          color="#ffd32a"
+          color="#cbd5e1"
           anchorX="center"
           anchorY="middle"
-          maxWidth={2.7}
-          textAlign="center"
         >
-          {exhibit.quote}
+          {`OFFICIAL MVP: ${exhibit.officialMvp.nickname} (${exhibit.officialMvp.country}) • RATING ${exhibit.officialMvp.tournamentRating.toFixed(2)}`}
         </Text>
 
-        {/* Action Prompt */}
+        {/* Action Callout */}
         <Text
-          position={[0, -0.42, 0.03]}
-          fontSize={0.12}
-          color={isNearby ? '#00d2d3' : '#94a3b8'}
+          position={[0, -0.45, 0.02]}
+          fontSize={0.11}
+          color={isNearby ? '#f1c40f' : '#64748b'}
           anchorX="center"
           anchorY="middle"
         >
-          {isNearby ? '▶ PRESS [E] OR CLICK TO OPEN THEATER' : 'WALK CLOSER TO INSPECT'}
+          {isNearby ? '▶ CLICK OR PRESS [E] TO INSPECT MATCH & ROSTER' : 'APPROACH TO INSPECT'}
         </Text>
       </group>
     </group>

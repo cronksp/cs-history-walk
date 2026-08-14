@@ -1,11 +1,10 @@
 import React from 'react';
-import { EXHIBITS } from '../../data/exhibits';
-import { ERAS } from '../../data/timeline';
-import { ExhibitMoment } from '../../types';
+import { MAJOR_EXHIBITS, MAJOR_ERAS } from '../../data/majors';
+import { MajorTournamentExhibit } from '../../types';
 
 interface RadarMapProps {
-  nearbyExhibit: ExhibitMoment | null;
-  onSelectExhibit: (exhibit: ExhibitMoment) => void;
+  nearbyExhibit: MajorTournamentExhibit | null;
+  onSelectExhibit: (exhibit: MajorTournamentExhibit) => void;
   onFlyToZ: (z: number) => void;
 }
 
@@ -14,46 +13,38 @@ export const RadarMap: React.FC<RadarMapProps> = ({
   onSelectExhibit,
   onFlyToZ
 }) => {
-  // Gallery spans Z from +10 down to -180 (total ~190 units)
   const mapHeight = 180;
   const mapWidth = 60;
 
   const getMarkerY = (z: number) => {
-    // Map Z (+10 to -180) to (0 to 100%)
-    const clampedZ = Math.min(10, Math.max(-180, z));
-    return ((10 - clampedZ) / 190) * 100;
+    const clampedZ = Math.min(10, Math.max(-200, z));
+    return ((10 - clampedZ) / 210) * 100;
   };
 
   return (
-    <div className="glass-panel rounded-xl p-3 border border-slate-700/60 shadow-xl flex flex-col items-center">
+    <div className="bg-[#111622]/95 border border-[#2d3748] rounded-xl p-3 shadow-xl flex flex-col items-center select-none backdrop-blur-md">
       <div className="flex items-center justify-between w-full mb-2 px-1">
-        <span className="text-[10px] font-mono tracking-wider text-cs-neon uppercase font-bold flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-cs-neon animate-ping inline-block" />
-          GALLERY RADAR
+        <span className="text-[10px] font-mono tracking-wider text-yellow-400 uppercase font-semibold">
+          GALLERY MAP
         </span>
-        <span className="text-[9px] text-slate-400 font-mono">10 EXHIBITS</span>
+        <span className="text-[9px] text-slate-400 font-mono">8 MAJORS</span>
       </div>
 
-      {/* Radar Map Graphic */}
       <div 
-        className="relative bg-slate-950/80 border border-slate-800 rounded-lg overflow-hidden cursor-crosshair group"
+        className="relative bg-[#0c1018] border border-[#222a3a] rounded-lg overflow-hidden cursor-pointer"
         style={{ width: `${mapWidth}px`, height: `${mapHeight}px` }}
       >
-        {/* Radar Grid Lines */}
-        <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#00d2d3_1px,transparent_1px)] [background-size:10px_10px]" />
-        
-        {/* Center Walkway Line */}
-        <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-amber-500/40" />
+        <div className="absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2 bg-yellow-500/30" />
 
         {/* Era Dividers */}
-        {ERAS.map((era) => {
+        {MAJOR_ERAS.map((era) => {
           const topPercent = getMarkerY(era.wingZStart);
           return (
             <div
               key={era.id}
-              className="absolute left-0 right-0 border-t border-dashed opacity-40 hover:opacity-100 transition-opacity"
-              style={{ top: `${topPercent}%`, borderColor: era.themeColor }}
-              title={`${era.name} (${era.years})`}
+              className="absolute left-0 right-0 border-t border-dashed border-slate-700/60"
+              style={{ top: `${topPercent}%` }}
+              title={era.name}
               onClick={(e) => {
                 e.stopPropagation();
                 onFlyToZ(era.wingZStart);
@@ -62,21 +53,21 @@ export const RadarMap: React.FC<RadarMapProps> = ({
           );
         })}
 
-        {/* Exhibit Star Dots */}
-        {EXHIBITS.map((ex) => {
+        {/* Major Tournament Star Dots */}
+        {MAJOR_EXHIBITS.map((ex) => {
           const topPercent = getMarkerY(ex.position3D[2]);
           const isNearby = nearbyExhibit?.id === ex.id;
 
           return (
             <button
               key={ex.id}
-              className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full transition-all duration-200 ${
+              className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${
                 isNearby 
-                  ? 'bg-cs-gold scale-150 ring-4 ring-yellow-400/50 z-20 animate-pulse' 
-                  : 'bg-slate-400 hover:bg-cs-neon hover:scale-125 z-10'
+                  ? 'bg-yellow-400 scale-150 ring-2 ring-yellow-300 z-20' 
+                  : 'bg-slate-500 hover:bg-yellow-400 hover:scale-125 z-10'
               }`}
               style={{ top: `${topPercent}%` }}
-              title={`#${ex.starIndex} ${ex.title}`}
+              title={`M#${ex.majorNumber} ${ex.name} (${ex.championTeam})`}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectExhibit(ex);
@@ -85,7 +76,7 @@ export const RadarMap: React.FC<RadarMapProps> = ({
           );
         })}
       </div>
-      <span className="text-[9px] text-slate-500 font-mono mt-1.5">CLICK TO NAVIGATE</span>
+      <span className="text-[9px] text-slate-500 font-mono mt-1.5">CLICK TO TRAVEL</span>
     </div>
   );
 };
